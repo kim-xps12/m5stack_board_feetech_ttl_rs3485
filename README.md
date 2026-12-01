@@ -3,7 +3,7 @@
 ## About
 M5StackからDYNAMIXEL TTL対応のシリアルサーボを操作するためのオリジナル基板です．KiCAD 7で設計しました．
 
-このブランチは v3.0 の Feetech 専用版です．DYNAMIXEL X 用の JST EH コネクタを外し，Feetech のシリアルバスサーボ（STS3215，HD-1910，HL-2915）用のコネクタを 2 個ずつ載せています．基板の外形は 50 × 36 mm です．v3.0 の基板ファイルは KiCad 9 形式です．以下の画像（Appearance，Schematics，Pin assign，Layout）は v2.0 のものです．
+このブランチは v3.0 の Feetech 専用版です．DYNAMIXEL X 用の JST EH コネクタを外し，Feetech のシリアルバスサーボ（STS3215，HD-1910，HL-2915）用のコネクタを 2 個ずつ載せています．基板の外形は 50 × 36 mm で，M3 の取付穴は四隅（40 × 26 mm 間隔，各辺から 5 mm）にあります．v3.0 の基板ファイルは KiCad 9 形式です．以下の画像（Appearance，Schematics，Pin assign，Layout）は v2.0 のものです．
 
 ## Appearance
 
@@ -79,9 +79,11 @@ v2.0 からの変更: U2 を AP7333-33SAG（LCSC で在庫切れ）から XC6206
 comming soon :)
 
 ## NOTE
-v3.0 では，プロジェクトで使うフットプリント（`HY2.0-4P`，`TE_AMP-CT_292133-3_1x03_P2.00mm_Vertical`）をプロジェクト内のライブラリ `Library.pretty` に入れています．追加の設定なしで開けます．
+v3.0 では，プロジェクトで使うフットプリント（`HY2.0-4P`，`TE_AMP-CT_292133-3_1x03_P2.00mm_Vertical`，Molex Mini-SPOX と PicoBlade）をプロジェクト内のライブラリ `Library.pretty` に入れています．追加の設定なしで開けます．
 
-From v3.0, the project-specific footprints are included in the project library `Library.pretty`.
+コネクタの 3D モデル（STEP）は `Library.3dshapes` に入れています．Mini-SPOX（C45581067），AMP CT（C590678），PicoBlade（C505275）は LCSC/EasyEDA の配布モデルを easyeda2kicad で取得したもの，Grove（HY2.0-4P）は同じ部品（C7429580）のモデルです．
+
+From v3.0, the project-specific footprints are included in the project library `Library.pretty`, and the connector 3D models in `Library.3dshapes`.
 
 ## Distribution
 本基板（完成品）はboothで頒布中です．よろしければご利用ください．

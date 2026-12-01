@@ -24,4 +24,15 @@
   (pad "1" thru_hole roundrect (at 0 0) (size 1.35 1.7) (drill 0.85) (layers "*.Cu" "*.Mask") (roundrect_rratio 0.25) (uuid 5f63b9db-71c0-447a-9576-0a4516e7e22c))
   (pad "2" thru_hole oval (at 2 0) (size 1.35 1.7) (drill 0.85) (layers "*.Cu" "*.Mask") (uuid bad5a011-44eb-459e-ad73-d7c4cc8a50b1))
   (pad "3" thru_hole oval (at 4 0) (size 1.35 1.7) (drill 0.85) (layers "*.Cu" "*.Mask") (uuid 06fbd65a-d0d5-4bb0-bf3b-5c1be03a5b4b))
+	(model "${KIPRJMOD}/Library.3dshapes/CONN-TH_3P-P2.00_TE_292133-3.step"
+		(offset
+			(xyz 1.7 0 6.8)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 180)
+		)
+	)
 )
