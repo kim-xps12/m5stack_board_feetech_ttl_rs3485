@@ -3,6 +3,8 @@
 ## About
 M5StackからDYNAMIXEL TTL対応のシリアルサーボを操作するためのオリジナル基板です．KiCAD 7で設計しました．
 
+v3.0 では Feetech のシリアルバスサーボ（STS3215，HD-1910，HL-2915）用のコネクタを追加しました．v3.0 の基板ファイルは KiCad 9 形式です．以下の画像（Appearance，Schematics，Pin assign，Layout）は v2.0 のものです．
+
 ## Appearance
 
 ![assembled board](docs/board_assembled.jpg)
@@ -27,18 +29,37 @@ unit: millimetre
 
 ![](./docs/size.png)
 
-## BOM
-| Symbol | Model Number |URL, Values|
-| --- | --- | --- |
-| Q1  | 2SA1162GR<br> | [https://akizukidenshi.com/catalog/g/gI-02702/](https://akizukidenshi.com/catalog/g/gI-02702/)<br> |
-| U1  | MAX3485ED<br> | [https://akizukidenshi.com/catalog/g/gI-16211/](https://akizukidenshi.com/catalog/g/gI-16211/)<br> |
-| U2  | AP7333<br> | [https://akizukidenshi.com/catalog/g/gI-11360/](https://akizukidenshi.com/catalog/g/gI-11360/)<br> |
-| J1  | JST B4B-PH-K-S(LF)(SN) | [https://www.sengoku.co.jp/mod/sgk\_cart/detail.php?code=4DK2-SDDB](https://www.sengoku.co.jp/mod/sgk_cart/detail.php?code=4DK2-SDDB)<br> |
-| J2  | HY2.0-4PZZ | [https://ssci.to/1122](https://ssci.to/1122)<br> |
-| J3  | B3B-EH(LF)(SN) | [https://www.sengoku.co.jp/mod/sgk_cart/detail.php?code=EEHD-4KBP](https://www.sengoku.co.jp/mod/sgk_cart/detail.php?code=EEHD-4KBP)<br> |
-| R   | 0608 inch / 1608 jis metric | R1=7.5k, R2=20k, R3=R4=2.2k |
-| C   | 0608 inch / 1608 jis metric | C1=0.1 u, C2=C3=1u |
+## Connectors (v3.0)
 
+すべてのコネクタは BAT・GND・信号を共有しています．**一度に接続するサーボは 1 種類だけにしてください．** 電圧の違うサーボを同時につなぐと，電圧の低いサーボが壊れます．
+
+| Symbol | 対象サーボ | 電源電圧 | コネクタ | ピン 1 / 2 / 3 |
+| --- | --- | --- | --- | --- |
+| J3, J4 | DYNAMIXEL X | 機種による（XL330 は 5 V） | JST EH 2.5 mm | GND / BAT / SIG |
+| J5, J6 | Feetech STS3215 など | 4–7.4 V | Molex Mini-SPOX (5264) 2.5 mm | GND / BAT / SIG |
+| J7, J8 | Feetech HD-1910 | 4–8.4 V | TE AMP CT 2.0 mm（Feetech 表記 AMP2.0） | SIG / BAT / GND |
+| J9, J10 | Feetech HL-2915 | 9–14 V | Molex PicoBlade 1.25 mm（Feetech 表記 PH1.25） | GND / BAT / SIG |
+
+- JP1（裏面のはんだジャンパ）は BAT を M5Stack の 5 V につなぎます．BAT が 5 V のときだけ短絡してください．7.4 V や 12 V で短絡すると，M5Stack と U2（入力は最大 6 V）が壊れます．
+- HL-2915 のコネクタ（PicoBlade）の定格は 1 ピンあたり 1 A です．HL-2915 の停動電流は 12 V で 1.5 A なので，複数台をつなぐときは電源を別に入れてください．
+- HD-1910 の付属ケーブルと J7, J8 のピンの対応は，実物で確認していません．初めて電源を入れる前に，テスターで SIG と GND の位置を確かめてください．
+
+## BOM (v3.0, JLCPCB / LCSC)
+| Symbol | Model Number | LCSC Part # |
+| --- | --- | --- |
+| U1 | MAX3485EESA+T | C9943 |
+| U2 | XC6206P332MR (Torex) | C5446 |
+| Q1 | 2SA1162 (SOT-23) | C181059 |
+| J1 | JST B2B-XH-A(LF)(SN) | C158012 |
+| J2 | HY2.0-4PZZ | C7429580 |
+| J3, J4 | JST B3B-EH-A(LF)(SN) | C160259 |
+| J5, J6 | Molex 22035035 (Mini-SPOX) | C45581067 |
+| J7, J8 | TE 292133-3 (AMP CT) | C590678 |
+| J9, J10 | Molex 53048-0310 (PicoBlade) | C505275 |
+| R1 / R2 / R3, R4 / R5 | 0603: 7.5k / 20k / 2.2k / 10k | C23234 / C4184 / C4190 / C25804 |
+| C1 / C2, C3 | 0603: 0.1u / 1u | C14663 / C15849 |
+
+v2.0 からの変更: U2 を AP7333-33SAG（LCSC で在庫切れ）から XC6206P332MR に，Q1 を SC-59 の 2SA1162GR から SOT-23 の 2SA1162 に替えました．抵抗とコンデンサのパッドは手はんだ用から標準寸法に替えました．
 
 ## Exammple code
 
@@ -60,11 +81,9 @@ unit: millimetre
 comming soon :)
 
 ## NOTE
-ご自身の環境で本リポジトリを利用する際は，`HY2.0-4P.kicad_mod` を適切なライブラリへインポートしてお使いください．
-作者はグローバルライブラリへインポートして複数プロジェクトから利用できるようにしています．
+v3.0 では，プロジェクトで使うフットプリント（`HY2.0-4P`，`TE_AMP-CT_292133-3_1x03_P2.00mm_Vertical`）をプロジェクト内のライブラリ `Library.pretty` に入れています．追加の設定なしで開けます．
 
-When using this repository in your own environment, please import HY2.0-4P.kicad_mod into the appropriate library. 
-I import it into the global library so that it can be used from other projects as well.
+From v3.0, the project-specific footprints are included in the project library `Library.pretty`.
 
 ## Distribution
 本基板（完成品）はboothで頒布中です．よろしければご利用ください．
