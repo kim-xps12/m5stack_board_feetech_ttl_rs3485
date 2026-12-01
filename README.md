@@ -37,7 +37,7 @@ unit: millimetre
 | --- | --- | --- | --- | --- |
 | J5, J6 | Feetech STS3215 など | 4–7.4 V | Molex Mini-SPOX (5264) 2.5 mm | GND / BAT / SIG |
 | J7, J8 | Feetech HD-1910 | 4–8.4 V | TE AMP CT 2.0 mm（Feetech 表記 AMP2.0） | SIG / BAT / GND |
-| J9, J10 | Feetech HL-2915 | 9–14 V | Molex PicoBlade 1.25 mm（Feetech 表記 PH1.25） | GND / BAT / SIG |
+| J9, J10 | Feetech HL-2915 | 9–14 V | Molex PicoBlade 1.25 mm（Feetech 表記 PH1.25），上から差す縦型 | GND / BAT / SIG |
 
 - JP1（裏面のはんだジャンパ）は BAT を M5Stack の 5 V につなぎます．BAT が 5 V のときだけ短絡してください．7.4 V や 12 V で短絡すると，M5Stack と U2（入力は最大 6 V）が壊れます．
 - HL-2915 のコネクタ（PicoBlade）の定格は 1 ピンあたり 1 A です．HL-2915 の停動電流は 12 V で 1.5 A なので，複数台をつなぐときは電源を別に入れてください．
@@ -53,7 +53,7 @@ unit: millimetre
 | J2 | HY2.0-4PZZ | C7429580 |
 | J5, J6 | Molex 22035035 (Mini-SPOX) | C45581067 |
 | J7, J8 | TE 292133-3 (AMP CT) | C590678 |
-| J9, J10 | Molex 53048-0310 (PicoBlade) | C505275 |
+| J9, J10 | Molex 53047-0310 (PicoBlade, vertical) | C122442 |
 | R1 / R2 / R3, R4 / R5 | 0603: 7.5k / 20k / 2.2k / 10k | C23234 / C4184 / C4190 / C25804 |
 | C1 / C2, C3 | 0603: 0.1u / 1u | C14663 / C15849 |
 
@@ -81,7 +81,7 @@ comming soon :)
 ## NOTE
 v3.0 では，プロジェクトで使うフットプリント（`HY2.0-4P`，`TE_AMP-CT_292133-3_1x03_P2.00mm_Vertical`，Molex Mini-SPOX と PicoBlade）をプロジェクト内のライブラリ `Library.pretty` に入れています．追加の設定なしで開けます．
 
-コネクタの 3D モデル（STEP）は `Library.3dshapes` に入れています．Mini-SPOX（C45581067），AMP CT（C590678），PicoBlade（C505275）は LCSC/EasyEDA の配布モデルを easyeda2kicad で取得したもの，Grove（HY2.0-4P）は同じ部品（C7429580）のモデルです．
+コネクタの 3D モデル（STEP）は `Library.3dshapes` に入れています．Mini-SPOX（C45581067），AMP CT（C590678），PicoBlade（C122442）は LCSC/EasyEDA の配布モデルを easyeda2kicad で取得したもの，Grove（HY2.0-4P）は同じ部品（C7429580）のモデルです．
 
 From v3.0, the project-specific footprints are included in the project library `Library.pretty`, and the connector 3D models in `Library.3dshapes`.
 
