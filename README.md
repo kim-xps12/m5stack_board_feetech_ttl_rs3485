@@ -3,7 +3,7 @@
 ## About
 M5StackからDYNAMIXEL TTL対応のシリアルサーボを操作するためのオリジナル基板です．KiCAD 7で設計しました．
 
-v3.0 では Feetech のシリアルバスサーボ（STS3215，HD-1910，HL-2915）用のコネクタを追加しました．v3.0 の基板ファイルは KiCad 9 形式です．以下の画像（Appearance，Schematics，Pin assign，Layout）は v2.0 のものです．
+このブランチは v3.0 の Feetech 専用版です．DYNAMIXEL X 用の JST EH コネクタを外し，Feetech のシリアルバスサーボ（STS3215，HD-1910，HL-2915）用のコネクタを 2 個ずつ載せています．基板の外形は 50 × 36 mm です．v3.0 の基板ファイルは KiCad 9 形式です．以下の画像（Appearance，Schematics，Pin assign，Layout）は v2.0 のものです．
 
 ## Appearance
 
@@ -35,7 +35,6 @@ unit: millimetre
 
 | Symbol | 対象サーボ | 電源電圧 | コネクタ | ピン 1 / 2 / 3 |
 | --- | --- | --- | --- | --- |
-| J3, J4 | DYNAMIXEL X | 機種による（XL330 は 5 V） | JST EH 2.5 mm | GND / BAT / SIG |
 | J5, J6 | Feetech STS3215 など | 4–7.4 V | Molex Mini-SPOX (5264) 2.5 mm | GND / BAT / SIG |
 | J7, J8 | Feetech HD-1910 | 4–8.4 V | TE AMP CT 2.0 mm（Feetech 表記 AMP2.0） | SIG / BAT / GND |
 | J9, J10 | Feetech HL-2915 | 9–14 V | Molex PicoBlade 1.25 mm（Feetech 表記 PH1.25） | GND / BAT / SIG |
@@ -52,7 +51,6 @@ unit: millimetre
 | Q1 | 2SA1162 (SOT-23) | C181059 |
 | J1 | JST B2B-XH-A(LF)(SN) | C158012 |
 | J2 | HY2.0-4PZZ | C7429580 |
-| J3, J4 | JST B3B-EH-A(LF)(SN) | C160259 |
 | J5, J6 | Molex 22035035 (Mini-SPOX) | C45581067 |
 | J7, J8 | TE 292133-3 (AMP CT) | C590678 |
 | J9, J10 | Molex 53048-0310 (PicoBlade) | C505275 |
