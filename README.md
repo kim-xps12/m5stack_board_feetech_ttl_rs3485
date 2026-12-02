@@ -3,7 +3,7 @@
 ## About
 M5StackからDYNAMIXEL TTL対応のシリアルサーボを操作するためのオリジナル基板です．KiCAD 7で設計しました．
 
-このブランチは v3.0 の Feetech 専用版です．DYNAMIXEL X 用の JST EH コネクタを外し，Feetech のシリアルバスサーボ（STS3215，HD-1910，HL-2915）用のコネクタを 2 個ずつ載せています．コネクタは機種ごとに 2 個を縦に重ねて 1 列にし，左から STS3215，HD-1910，HL-2915 の順に 3 列並べています．基板の外形は Unitree サーボ用基板と同じ 50 × 35 mm で，M3 の取付穴は四隅（40 × 25 mm 間隔，各辺から 5 mm）にあります．v3.0 の基板ファイルは KiCad 9 形式です．以下の画像（Appearance，Schematics，Pin assign，Layout）は v2.0 のものです．
+このブランチは v3.0 の Feetech 専用版です．DYNAMIXEL X 用の JST EH コネクタを外し，Feetech のシリアルバスサーボ（STS3215，HD-1910，HL-2915）用のコネクタを 2 個ずつ載せています．コネクタは機種ごとに 2 個を縦に重ねて 1 列にし，左から STS3215，HD-1910，HL-2915 の順に 3 列並べています．基板の外形は Unitree サーボ用基板と同じ 50 × 35 mm（角は半径 1 mm の丸み）で，M3 の取付穴は四隅（40 × 25 mm 間隔，各辺から 5 mm）にあります．v3.0 の基板ファイルは KiCad 9 形式です．以下の画像（Appearance，Schematics，Pin assign，Layout）は v2.0 のものです．
 
 ## Appearance
 
