@@ -3,7 +3,7 @@
 ## About
 M5StackからDYNAMIXEL TTL対応のシリアルサーボを操作するためのオリジナル基板です．KiCAD 7で設計しました．
 
-このブランチは v3.0 の Feetech 専用版です．DYNAMIXEL X 用の JST EH コネクタを外し，Feetech のシリアルバスサーボ（STS3215，HD-1910，HL-2915）用のコネクタを 2 個ずつ載せています．コネクタは機種ごとに 2 個を縦に重ねて 1 列にし，左から STS3215，HD-1910，HL-2915 の順に 3 列並べています．基板の外形は Unitree サーボ用基板と同じ 50 × 35 mm（角は半径 1 mm の丸み）で，M3 の取付穴は四隅（40 × 25 mm 間隔，各辺から 5 mm）にあります．穴のまわりの直径 8 mm（M3 の平座金の外径）には，部品，銅箔（配線，ビア，GND のベタ），シルクを置いていません．v3.0 の基板ファイルは KiCad 9 形式です．以下の画像（Appearance，Schematics，Pin assign，Layout）は v2.0 のものです．
+このブランチは v3.0 の Feetech 専用版です．DYNAMIXEL X 用の JST EH コネクタを外し，Feetech のシリアルバスサーボ（STS3215，HD-1910，HL-2915）用のコネクタを 2 個ずつ載せています．コネクタは機種ごとに 2 個を縦に重ねて 1 列にし，左から STS3215，HD-1910，HL-2915 の順に 3 列並べています．基板の外形は Unitree サーボ用基板と同じ 50 × 35 mm（角は半径 1 mm の丸み）で，M3 の取付穴は四隅（40 × 25 mm 間隔，各辺から 5 mm）にあります．銅箔（配線，ビア，GND のベタ）は，四隅で基板の端から 9 × 9 mm の矩形に切り欠き（内側の角は 2 mm の 45° 面取り），穴のまわりの直径 8 mm（M3 の平座金の外径）の円がこの中に収まるようにしています．部品とシルクも，この円の中には置いていません．v3.0 の基板ファイルは KiCad 9 形式です．以下の画像（Appearance，Schematics，Pin assign，Layout）は v2.0 のものです．
 
 ## Appearance
 
@@ -79,7 +79,7 @@ JLCPCB は，LCSC の部品ごとのランドパターン（EasyEDA のフット
 
 KiCad のプラグインや，基板ファイルをそのまま JLCPCB にアップロードする方法は使わないでください．補正が入らず，U1 や SOT-23 の部品，コネクタの向きが逆になります．発注時は，JLCPCB の配置プレビューで U1 の 1 番ピンとコネクタの向き（ハウジングの外形がシルクの外形に重なること）を確かめてください．
 
-To make the files for JLCPCB assembly (Gerber, BOM, CPL), run `tools/jlcpcb_export.py` with the Python bundled with KiCad 9 (command above). The files are written to `production/v3.0-feetech/`. The CPL is corrected for the JLCPCB land patterns and checked against them (pad and courtyard centres within 0.4 mm). Every component body is at least 2.5 mm from the board edge, as JLCPCB's assembly rules require (closest: J1, 3.0 mm with the KiCad outline; 2.9 mm or more with the outline of the LCSC land patterns). Silkscreen text is 1.0 mm high with a 0.15 mm stroke and silkscreen lines are 0.15 mm wide (JLCPCB's minimum for legible print). Nothing (parts, copper, silkscreen) lies within the 8 mm circle of an M3 flat washer around each mounting hole. Do not use KiCad plugins or a direct upload of the board file: they miss the corrections. Check the placement preview when ordering.
+To make the files for JLCPCB assembly (Gerber, BOM, CPL), run `tools/jlcpcb_export.py` with the Python bundled with KiCad 9 (command above). The files are written to `production/v3.0-feetech/`. The CPL is corrected for the JLCPCB land patterns and checked against them (pad and courtyard centres within 0.4 mm). Every component body is at least 2.5 mm from the board edge, as JLCPCB's assembly rules require (closest: J1, 3.0 mm with the KiCad outline; 2.9 mm or more with the outline of the LCSC land patterns). Silkscreen text is 1.0 mm high with a 0.15 mm stroke and silkscreen lines are 0.15 mm wide (JLCPCB's minimum for legible print). Nothing (parts, copper, silkscreen) lies within the 8 mm circle of an M3 flat washer around each mounting hole; the copper is cut back from each corner as a 9 x 9 mm rectangle with a 2 mm chamfer on its inner corner. Do not use KiCad plugins or a direct upload of the board file: they miss the corrections. Check the placement preview when ordering.
 
 ## Exammple code
 
