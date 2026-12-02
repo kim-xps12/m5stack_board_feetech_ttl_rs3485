@@ -56,6 +56,7 @@ CORRECTION = {
     'C45581067': (180, (2.5, 0)),  # Molex 22035035 Mini-SPOX: same
     'C590678': (180, (2.0, 0)),    # TE 292133-3 AMP CT: same
     'C122442': (180, (1.25, 0)),   # Molex 53047-0310 PicoBlade: same
+    'C2836437': (0, (0, 0)),       # 100u 35V electrolytic D6.3: pad 1 (+) on the left in both, same origin
 }
 LIMIT = 0.4   # mm, for the pad and courtyard centres
 GERBER_LAYERS = ['F.Cu', 'B.Cu', 'F.Paste', 'B.Paste', 'F.Silkscreen', 'B.Silkscreen', 'F.Mask', 'B.Mask',
