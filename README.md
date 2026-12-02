@@ -3,7 +3,7 @@
 ## About
 M5StackからDYNAMIXEL TTL対応のシリアルサーボを操作するためのオリジナル基板です．KiCAD 7で設計しました．
 
-このブランチは v3.0 の Feetech 専用版です．DYNAMIXEL X 用の JST EH コネクタを外し，Feetech のシリアルバスサーボ（STS3215，HD-1910，HL-2915）用のコネクタを 2 個ずつ載せています．コネクタは機種ごとに 2 個を縦に重ねて 1 列にし，左から STS3215，HD-1910，HL-2915 の順に 3 列並べています．基板の外形は 50 × 36 mm で，M3 の取付穴は四隅（40 × 26 mm 間隔，各辺から 5 mm）にあります．v3.0 の基板ファイルは KiCad 9 形式です．以下の画像（Appearance，Schematics，Pin assign，Layout）は v2.0 のものです．
+このブランチは v3.0 の Feetech 専用版です．DYNAMIXEL X 用の JST EH コネクタを外し，Feetech のシリアルバスサーボ（STS3215，HD-1910，HL-2915）用のコネクタを 2 個ずつ載せています．コネクタは機種ごとに 2 個を縦に重ねて 1 列にし，左から STS3215，HD-1910，HL-2915 の順に 3 列並べています．基板の外形は 50 × 40 mm で，M3 の取付穴は四隅（40 × 30 mm 間隔，各辺から 5 mm）にあります．v3.0 の基板ファイルは KiCad 9 形式です．以下の画像（Appearance，Schematics，Pin assign，Layout）は v2.0 のものです．
 
 ## Appearance
 
@@ -75,9 +75,11 @@ v2.0 からの変更: U2 を AP7333-33SAG（LCSC で在庫切れ）から XC6206
 
 JLCPCB は，LCSC の部品ごとのランドパターン（EasyEDA のフットプリント）を基準に部品を載せます．U1（SOIC-8）は KiCad と 270°，SOT-23 と J1，J5〜J10 は 180° 基準が違い，コネクタは原点も違います（KiCad は 1 番ピン，JLCPCB はピン列の中央）．スクリプトはこの補正を入れて CPL を書き，`tools/jlc_land_patterns.pretty/` のランドパターンを CPL どおりに置いて，パッドの中心と外形枠の中心がどちらも 0.4 mm 以内に重なることを確かめます．外れた部品があると終了コード 1 で止まります．部品を替えたときは，ランドパターンを取り直し，補正を求め直してください（手順はスクリプトの先頭に書いてあります）．
 
+部品の本体は，JLCPCB の組立規約に合わせて基板の端から 2.5 mm 以上離しています（最も近いのは J8 で 2.65 mm）．部品を動かすときはこの距離を保ってください．
+
 KiCad のプラグインや，基板ファイルをそのまま JLCPCB にアップロードする方法は使わないでください．補正が入らず，U1 や SOT-23 の部品，コネクタの向きが逆になります．発注時は，JLCPCB の配置プレビューで U1 の 1 番ピンとコネクタの向き（ハウジングの外形がシルクの外形に重なること）を確かめてください．
 
-To make the files for JLCPCB assembly (Gerber, BOM, CPL), run `tools/jlcpcb_export.py` with the Python bundled with KiCad 9 (command above). The files are written to `production/v3.0-feetech/`. The CPL is corrected for the JLCPCB land patterns and checked against them (pad and courtyard centres within 0.4 mm). Do not use KiCad plugins or a direct upload of the board file: they miss the corrections. Check the placement preview when ordering.
+To make the files for JLCPCB assembly (Gerber, BOM, CPL), run `tools/jlcpcb_export.py` with the Python bundled with KiCad 9 (command above). The files are written to `production/v3.0-feetech/`. The CPL is corrected for the JLCPCB land patterns and checked against them (pad and courtyard centres within 0.4 mm). Every component body is at least 2.5 mm from the board edge, as JLCPCB's assembly rules require (closest: J8, 2.65 mm). Do not use KiCad plugins or a direct upload of the board file: they miss the corrections. Check the placement preview when ordering.
 
 ## Exammple code
 
