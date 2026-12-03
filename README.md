@@ -4,13 +4,13 @@
 
 M5Stack から Feetech のシリアルバスサーボ（STS3215，HD-1910，HL-2915）を動かすための基板です．KiCad 9 で設計しました．1 枚でどの機種にも対応できるよう，機種ごとのコネクタを 2 個ずつ載せています．**一度につなぐサーボは 1 種類だけです**（電源の電圧が機種で違うため）．
 
-この基板は，DYNAMIXEL 用の基板 [m5stack_board_dynamixel_ttl_rs3485](https://github.com/kim-xps12/m5stack_board_dynamixel_ttl_rs3485) の v2.0 を元に作りました．版の番号は元の基板から続けて v3.0 としています．このリポジトリの最初のコミットが元の基板のファイルで，その後のコミットが Feetech 用に作り直した履歴です．
+この基板は，DYNAMIXEL 用の基板 [m5stack_board_dynamixel_ttl_rs3485](https://github.com/kim-xps12/m5stack_board_dynamixel_ttl_rs3485) の v2.0 を元に作りました．版の番号は v1.0 から付け直しました（元のリポジトリで作っていた間は v3.0 と呼んでいました）．このリポジトリの最初のコミットが元の基板のファイルで，その後のコミットが Feetech 用に作り直した履歴です．
 
 **状態**: 発注の前です．製造と，サーボをつないだ動作の確認はまだしていません．
 
 This is an interface board to drive Feetech serial bus servos (STS3215, HD-1910 and HL-2915) from an M5Stack, designed with KiCad 9. It carries two connectors for each servo type, so one board serves any of them. **Connect one servo type at a time** (their supply voltages differ).
 
-The board was derived from version 2.0 of the DYNAMIXEL board [m5stack_board_dynamixel_ttl_rs3485](https://github.com/kim-xps12/m5stack_board_dynamixel_ttl_rs3485), and its version number continues from it (v3.0). The first commit of this repository holds the files of that board; the commits after it are the Feetech work.
+The board was derived from version 2.0 of the DYNAMIXEL board [m5stack_board_dynamixel_ttl_rs3485](https://github.com/kim-xps12/m5stack_board_dynamixel_ttl_rs3485), and its version number starts again at v1.0 (it was called v3.0 while it was built in that repository). The first commit of this repository holds the files of that board; the commits after it are the Feetech work.
 
 **Status**: not yet ordered. Neither the manufactured board nor its operation with servos has been checked.
 
@@ -82,13 +82,13 @@ The board was derived from version 2.0 of the DYNAMIXEL board [m5stack_board_dyn
 
 ## JLCPCB で製造する / Ordering from JLCPCB
 
-`tools/jlcpcb_export.py` を KiCad 9 同梱の Python で実行すると，JLCPCB の部品実装（PCBA）に使うファイルが `production/v3.0-feetech/`（git 管理外）に出力されます．
+`tools/jlcpcb_export.py` を KiCad 9 同梱の Python で実行すると，JLCPCB の部品実装（PCBA）に使うファイルが `production/v1.0/`（git 管理外）に出力されます．
 
 ```
 /Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 tools/jlcpcb_export.py
 ```
 
-- `gerber_v3.0-feetech.zip`: ガーバーとドリル / Gerber and drill files
+- `gerber_v1.0.zip`: ガーバーとドリル / Gerber and drill files
 - `bom_jlcpcb.csv`: BOM
 - `cpl_jlcpcb.csv`: 部品の配置 / placement (corrected for the JLCPCB land patterns)
 - `cpl_check.txt`: CPL の照合結果 / result of the CPL check
@@ -97,7 +97,7 @@ JLCPCB は，LCSC の部品ごとのランドパターン（EasyEDA のフット
 
 設計ルールは JLCPCB の公表値に合わせています（`m5stack_board_feetech_ttl_rs3485.kicad_dru`．挿入部品のランド幅 0.25 mm，線幅と間隔 0.15 mm，パッドやビアとシルク 0.15 mm など）．部品の本体は基板の端から 2.5 mm 以上離しています（最も近いのは C4 の 2.7 mm．LCSC の部品の外形で 2.59 mm）．シルクの文字は高さ 1.0 mm・線幅 0.15 mm です．銅箔の角は 45° で面取りし，表面実装部品の GND パッドはベタにつながず，自前の配線でビアかベタへ出しています（リフローで部品が立つのを防ぐため）．サーボの電源（V+）とロジックの電源（+3.3V）は表で 2.9 mm 以上，裏で 1.9 mm 以上，M5Stack の 5 V とは 0.9 mm 以上離し，並べて走らせていません．
 
-To make the files for JLCPCB assembly, run `tools/jlcpcb_export.py` with the Python bundled with KiCad 9 (command above); they are written to `production/v3.0-feetech/`. The CPL is corrected for the JLCPCB land patterns and checked against them (pad and courtyard centres within 0.4 mm). Do not use KiCad plugins or a direct upload of the board file: they miss the corrections. When ordering, check the placement preview (U1 pin 1, the polarity of C4 with + on the J1 side, the connectors).
+To make the files for JLCPCB assembly, run `tools/jlcpcb_export.py` with the Python bundled with KiCad 9 (command above); they are written to `production/v1.0/`. The CPL is corrected for the JLCPCB land patterns and checked against them (pad and courtyard centres within 0.4 mm). Do not use KiCad plugins or a direct upload of the board file: they miss the corrections. When ordering, check the placement preview (U1 pin 1, the polarity of C4 with + on the J1 side, the connectors).
 
 The design rules follow JLCPCB's published values (`m5stack_board_feetech_ttl_rs3485.kicad_dru`: 0.25 mm annular ring for through-hole pads, 0.15 mm tracks and clearance, 0.15 mm between pads or vias and silkscreen, and more). Every component body is at least 2.5 mm from the board edge (closest: C4, 2.7 mm; 2.59 mm with the LCSC outline). Silkscreen text is 1.0 mm high with a 0.15 mm stroke. Copper corners are chamfered at 45 degrees; SMD GND pads are not joined to the pour but lead to a via or the pour through their own track (prevents tombstoning). Servo power (V+) keeps 2.9 mm from the logic supply (+3.3V) on the front, 1.9 mm on the back, and 0.9 mm from the M5Stack 5 V, and never runs beside them.
 

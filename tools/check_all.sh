@@ -11,7 +11,7 @@ N=m5stack_board_feetech_ttl_rs3485
 KC=${KICAD_CLI:-/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli}
 PY=${KICAD_PYTHON:-/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3}
 OUT=production/checks
-PROD=production/v3.0-feetech
+PROD=production/v1.0
 export KICAD_CLI=$KC   # also for pincheck.py
 mkdir -p "$OUT"
 fail=0
