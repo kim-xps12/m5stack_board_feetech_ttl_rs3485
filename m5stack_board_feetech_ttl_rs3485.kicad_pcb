@@ -118,8 +118,8 @@
 	(net 2 "GND")
 	(net 3 "/BAT")
 	(net 4 "/signal")
-	(net 5 "/STS_TX")
-	(net 6 "/STS_RX")
+	(net 5 "/M5_TX")
+	(net 6 "/M5_RX")
 	(net 7 "Net-(Q1-B)")
 	(net 8 "Net-(U1-B)")
 	(net 9 "+5V")
@@ -2544,7 +2544,7 @@
 			(size 0.8 0.95)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net 5 "/STS_TX")
+			(net 5 "/M5_TX")
 			(uuid "efc8b0ce-8e52-47b2-bab5-f49aebe76858")
 		)
 		(pad "2" smd roundrect
@@ -4609,7 +4609,7 @@
 			(drill 0.85)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net 5 "/STS_TX")
+			(net 5 "/M5_TX")
 			(uuid "99807bbc-8a19-4278-a01a-bfe327348cdf")
 		)
 		(pad "4" thru_hole oval
@@ -4618,7 +4618,7 @@
 			(drill 0.85)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net 6 "/STS_RX")
+			(net 6 "/M5_RX")
 			(uuid "6c2988f3-b86d-48e3-bb7f-d36459382f62")
 		)
 		(embedded_fonts no)
@@ -5530,7 +5530,7 @@
 			(size 1.95 0.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net 6 "/STS_RX")
+			(net 6 "/M5_RX")
 			(uuid "1565de90-fb06-4072-adeb-e5e6a41c9f7f")
 		)
 		(pad "2" smd roundrect
@@ -5554,7 +5554,7 @@
 			(size 1.95 0.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net 5 "/STS_TX")
+			(net 5 "/M5_TX")
 			(uuid "fb4cab26-7013-4ed6-bd1b-dfb5e622f9da")
 		)
 		(pad "5" smd roundrect
@@ -9153,7 +9153,7 @@
 		(layer "Edge.Cuts")
 		(uuid "fab1d44f-af9f-4bee-917e-6c73e84aed57")
 	)
-	(gr_text "Rx"
+	(gr_text "Tx"
 		(at 141.49 117.53 0)
 		(layer "F.SilkS")
 		(uuid "06361858-1d7d-48fd-960c-e6595315262e")
@@ -9197,7 +9197,7 @@
 			)
 		)
 	)
-	(gr_text "Tx"
+	(gr_text "Rx"
 		(at 143.8 117.53 0)
 		(layer "F.SilkS")
 		(uuid "36b1d97f-2581-4153-8e69-b93d8d2b3024")
