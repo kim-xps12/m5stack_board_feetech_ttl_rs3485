@@ -1,0 +1,3 @@
+# Sharp copper corners left on purpose (pcb_corners.py --allow): "<layer> <x> <y> <reason>"
+F.Cu 140.842 121.904 GND pour pinch between R2 and U1 pins 2-3: its edges are 0.02-0.09 mm long and a chamfer would come closer than 0.2 mm to other nets
+F.Cu 141.183 121.883 the same pinch

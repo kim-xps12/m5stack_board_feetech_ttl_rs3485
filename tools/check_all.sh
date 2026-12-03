@@ -1,0 +1,68 @@
+#!/bin/bash
+# Every check of the KiCad project; run from anywhere after each change. Reports go to production/checks/.
+# Exit status 1 when a check fails; the last line is "== ALL OK" when all pass.
+#
+#   tools/check_all.sh
+#
+# KICAD_CLI and KICAD_PYTHON override the KiCad 9 paths (default: the macOS application bundle).
+set -u
+cd "$(dirname "$0")/.."
+N=m5stack_board_dynamixel_ttl_rs3485
+KC=${KICAD_CLI:-/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli}
+PY=${KICAD_PYTHON:-/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3}
+OUT=production/checks
+PROD=production/v3.0-feetech
+ERC_WARNINGS_KNOWN=20   # 18 lib_symbol_mismatch (symbols embedded by KiCad 7), 1 endpoint_off_grid, 1 lib_symbol_issues
+mkdir -p "$OUT"
+fail=0
+quiet() { grep -v "wxApp\|memory leak\|assert\|Debug\|Fontconfig"; }
+check() {   # check <name> <script> [args...]: run a pcbnew check, keep its report, fail on a nonzero exit
+    local name=$1; shift
+    "$PY" "$@" > "$OUT/$name.txt" 2>&1
+    local st=$?
+    quiet < "$OUT/$name.txt" | tail -${TAILN:-3}
+    [ $st = 0 ] || { echo "   -> NG ($OUT/$name.txt)"; fail=1; }
+}
+
+echo "== DRC (with schematic parity, all severities)"
+$KC pcb drc --schematic-parity --severity-all --exit-code-violations -o "$OUT/drc.rpt" $N.kicad_pcb >/dev/null 2>&1 || fail=1
+grep "^\*\* Found" "$OUT/drc.rpt"
+
+echo "== ERC (errors: 0; warnings: not more than $ERC_WARNINGS_KNOWN)"
+$KC sch erc --severity-all --format json -o "$OUT/erc.json" $N.kicad_sch >/dev/null 2>&1
+/usr/bin/python3 - "$OUT/erc.json" "$ERC_WARNINGS_KNOWN" <<'EOF' || fail=1
+import json, sys
+d = json.load(open(sys.argv[1])); v = [x for s in d['sheets'] for x in s['violations']]
+err = sum(x['severity'] == 'error' for x in v); warn = sum(x['severity'] == 'warning' for x in v)
+print('errors %d, warnings %d' % (err, warn))
+sys.exit(1 if err or warn > int(sys.argv[2]) else 0)
+EOF
+
+echo "== zone fills saved = fresh refill"
+check fillcheck tools/checks/fillcheck.py $N.kicad_pcb
+echo "== thin pour strips between a zone outline and other nets' items"
+check slivercheck tools/checks/slivercheck.py $N.kicad_pcb
+echo "== vias bulging into other nets' pour clearance"
+check viacheck tools/checks/viacheck.py $N.kicad_pcb
+echo "== sharp copper corners (105 deg or less), except tools/checks/accepted_corners.txt"
+TAILN=1 check corners tools/checks/pcb_corners.py $N.kicad_pcb --allow=tools/checks/accepted_corners.txt
+echo "== track ends sticking out of the copper they join"
+TAILN=1 check track_ends tools/checks/track_end_caps.py $N.kicad_pcb
+echo "== gaps between copper of different nets (0.2 mm or more)"
+TAILN=1 check net_gap tools/checks/net_gap.py $N.kicad_pcb 0.2
+echo "== servo power and the logic supply apart (/BAT - +3.3V: 0.5 mm or more, never side by side)"
+TAILN=2 check bat_v33 tools/checks/net_pair_gap.py $N.kicad_pcb /BAT +3.3V --min=0.5 --max-run=0
+
+echo "== JLCPCB order files and CPL check ($PROD/)"
+"$PY" tools/jlcpcb_export.py > "$OUT/export.txt" 2>&1 || { fail=1; echo "   -> NG ($OUT/export.txt)"; }
+echo "CPL: $(grep -c ' OK$' $PROD/cpl_check.txt) parts OK, $(grep -vc ' OK$' $PROD/cpl_check.txt | awk '{print $1 - 1}') not OK"
+
+echo "== nothing under the M3 washers (D 8 mm), no copper in the corner notches"
+TAILN=8 check holes tools/checks/mounting_holes.py $N.kicad_pcb --prefix=H --radius=4.0 \
+    --cpl=$PROD/cpl_jlcpcb.csv --lands=tools/jlc_land_patterns.pretty --keepout=washer
+echo "== part bodies 2.5 mm or more from the board edge (KiCad F.Fab and LCSC outline)"
+check body_edge tools/checks/body_edge.py $N.kicad_pcb --min=2.5 --skip=H \
+    --cpl=$PROD/cpl_jlcpcb.csv --lands=tools/jlc_land_patterns.pretty
+
+if [ $fail = 0 ]; then echo "== ALL OK"; else echo "== NG (reports in $OUT/)"; fi
+exit $fail
