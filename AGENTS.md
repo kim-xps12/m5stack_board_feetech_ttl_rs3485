@@ -20,7 +20,7 @@ tools/check_all.sh   # 変更のたびに実行し，最後が "== ALL OK" で�
 ```
 
 - `check_all.sh` は次を順に実行する．結果は `production/checks/` に残る．
-  - DRC（回路図との整合を含む．JLCPCB の設計ルール `m5stack_board_dynamixel_ttl_rs3485.kicad_dru` で調べる）と ERC．どちらも警告まで 0 件
+  - DRC（回路図との整合を含む．JLCPCB の設計ルール `m5stack_board_feetech_ttl_rs3485.kicad_dru` で調べる）と ERC．どちらも警告まで 0 件
   - 全部品の全ピンのネット，LCSC 番号，コネクタのラベルと裏のピンの表を，データシートから書いた仕様表 `tools/checks/pin_spec.py` と照合（`tools/checks/pincheck.py`）
   - ベタの塗り直し漏れ，ベタの細い帯，ビアによるベタの出っ張り
   - 銅箔の鋭い角（内角 105° 以下．`tools/checks/accepted_corners.txt` に理由を書いたものを除く），配線の端のはみ出し

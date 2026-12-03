@@ -1390,7 +1390,7 @@
     (pin "2" (uuid 8d9cf7ad-0e95-46ca-95fa-824ee16688ba))
     (pin "3" (uuid 8af20437-145f-4c95-bc7a-119734f8589c))
     (instances
-      (project "m5stack_board_dynamixel_ttl_rs3485"
+      (project "m5stack_board_feetech_ttl_rs3485"
         (path "/29a88121-680b-4e5a-b555-96da8c0e0c77"
           (reference "Q1") (unit 1)
         )
@@ -1415,7 +1415,7 @@
     )
     (pin "1" (uuid 8ec36a6a-6a02-43e2-bc66-df920e38fd9f))
     (instances
-      (project "m5stack_board_dynamixel_ttl_rs3485"
+      (project "m5stack_board_feetech_ttl_rs3485"
         (path "/29a88121-680b-4e5a-b555-96da8c0e0c77"
           (reference "#PWR01") (unit 1)
         )
@@ -1445,7 +1445,7 @@
     (pin "2" (uuid d9289d22-d80a-43aa-be45-ea9874eab1df))
     (pin "3" (uuid 5148c39e-f8eb-451c-8367-88fd52df7493))
     (instances
-      (project "m5stack_board_dynamixel_ttl_rs3485"
+      (project "m5stack_board_feetech_ttl_rs3485"
         (path "/29a88121-680b-4e5a-b555-96da8c0e0c77"
           (reference "U2") (unit 1)
         )
@@ -1475,7 +1475,7 @@
           (reference "#PWR08") (unit 1)
         )
       )
-      (project "m5stack_board_dynamixel_ttl_rs3485"
+      (project "m5stack_board_feetech_ttl_rs3485"
         (path "/29a88121-680b-4e5a-b555-96da8c0e0c77"
           (reference "#PWR02") (unit 1)
         )
@@ -1506,7 +1506,7 @@
     (pin "3" (uuid 7ddf58ac-a77b-41f1-abce-95408584e5a8))
     (pin "4" (uuid 129702e3-3703-42d8-a628-2fb0a05fd82a))
     (instances
-      (project "m5stack_board_dynamixel_ttl_rs3485"
+      (project "m5stack_board_feetech_ttl_rs3485"
         (path "/29a88121-680b-4e5a-b555-96da8c0e0c77"
           (reference "J2") (unit 1)
         )
@@ -1540,7 +1540,7 @@
           (reference "C1") (unit 1)
         )
       )
-      (project "m5stack_board_dynamixel_ttl_rs3485"
+      (project "m5stack_board_feetech_ttl_rs3485"
         (path "/29a88121-680b-4e5a-b555-96da8c0e0c77"
           (reference "C2") (unit 1)
         )
@@ -1574,7 +1574,7 @@
           (reference "C1") (unit 1)
         )
       )
-      (project "m5stack_board_dynamixel_ttl_rs3485"
+      (project "m5stack_board_feetech_ttl_rs3485"
         (path "/29a88121-680b-4e5a-b555-96da8c0e0c77"
           (reference "C3") (unit 1)
         )
@@ -1604,7 +1604,7 @@
           (reference "#FLG0105") (unit 1)
         )
       )
-      (project "m5stack_board_dynamixel_ttl_rs3485"
+      (project "m5stack_board_feetech_ttl_rs3485"
         (path "/29a88121-680b-4e5a-b555-96da8c0e0c77"
           (reference "#FLG02") (unit 1)
         )
@@ -1638,7 +1638,7 @@
           (reference "R2") (unit 1)
         )
       )
-      (project "m5stack_board_dynamixel_ttl_rs3485"
+      (project "m5stack_board_feetech_ttl_rs3485"
         (path "/29a88121-680b-4e5a-b555-96da8c0e0c77"
           (reference "R2") (unit 1)
         )
@@ -1668,7 +1668,7 @@
           (reference "#PWR05") (unit 1)
         )
       )
-      (project "m5stack_board_dynamixel_ttl_rs3485"
+      (project "m5stack_board_feetech_ttl_rs3485"
         (path "/29a88121-680b-4e5a-b555-96da8c0e0c77"
           (reference "#PWR06") (unit 1)
         )
@@ -1698,7 +1698,7 @@
           (reference "#PWR0103") (unit 1)
         )
       )
-      (project "m5stack_board_dynamixel_ttl_rs3485"
+      (project "m5stack_board_feetech_ttl_rs3485"
         (path "/29a88121-680b-4e5a-b555-96da8c0e0c77"
           (reference "#PWR07") (unit 1)
         )
@@ -1732,7 +1732,7 @@
           (reference "R3") (unit 1)
         )
       )
-      (project "m5stack_board_dynamixel_ttl_rs3485"
+      (project "m5stack_board_feetech_ttl_rs3485"
         (path "/29a88121-680b-4e5a-b555-96da8c0e0c77"
           (reference "R5") (unit 1)
         )
@@ -1766,7 +1766,7 @@
           (reference "R1") (unit 1)
         )
       )
-      (project "m5stack_board_dynamixel_ttl_rs3485"
+      (project "m5stack_board_feetech_ttl_rs3485"
         (path "/29a88121-680b-4e5a-b555-96da8c0e0c77"
           (reference "R1") (unit 1)
         )
@@ -1806,7 +1806,7 @@
           (reference "U1") (unit 1)
         )
       )
-      (project "m5stack_board_dynamixel_ttl_rs3485"
+      (project "m5stack_board_feetech_ttl_rs3485"
         (path "/29a88121-680b-4e5a-b555-96da8c0e0c77"
           (reference "U1") (unit 1)
         )
@@ -1832,7 +1832,7 @@
     )
     (pin "1" (uuid 88b16ccf-f33e-45e4-83f1-3cbef5367946))
     (instances
-      (project "m5stack_board_dynamixel_ttl_rs3485"
+      (project "m5stack_board_feetech_ttl_rs3485"
         (path "/29a88121-680b-4e5a-b555-96da8c0e0c77"
           (reference "#PWR010") (unit 1)
         )
@@ -1866,7 +1866,7 @@
           (reference "R3") (unit 1)
         )
       )
-      (project "m5stack_board_dynamixel_ttl_rs3485"
+      (project "m5stack_board_feetech_ttl_rs3485"
         (path "/29a88121-680b-4e5a-b555-96da8c0e0c77"
           (reference "R3") (unit 1)
         )
@@ -1891,7 +1891,7 @@
     )
     (pin "1" (uuid f186406f-220e-48d1-9b69-e53514fbab5a))
     (instances
-      (project "m5stack_board_dynamixel_ttl_rs3485"
+      (project "m5stack_board_feetech_ttl_rs3485"
         (path "/29a88121-680b-4e5a-b555-96da8c0e0c77"
           (reference "#PWR09") (unit 1)
         )
@@ -1928,7 +1928,7 @@
           (reference "J2") (unit 1)
         )
       )
-      (project "m5stack_board_dynamixel_ttl_rs3485"
+      (project "m5stack_board_feetech_ttl_rs3485"
         (path "/29a88121-680b-4e5a-b555-96da8c0e0c77"
           (reference "J1") (unit 1)
         )
@@ -1962,7 +1962,7 @@
           (reference "C1") (unit 1)
         )
       )
-      (project "m5stack_board_dynamixel_ttl_rs3485"
+      (project "m5stack_board_feetech_ttl_rs3485"
         (path "/29a88121-680b-4e5a-b555-96da8c0e0c77"
           (reference "C1") (unit 1)
         )
@@ -1993,7 +1993,7 @@
           (reference "#PWR0103") (unit 1)
         )
       )
-      (project "m5stack_board_dynamixel_ttl_rs3485"
+      (project "m5stack_board_feetech_ttl_rs3485"
         (path "/29a88121-680b-4e5a-b555-96da8c0e0c77"
           (reference "#PWR03") (unit 1)
         )
@@ -2023,7 +2023,7 @@
           (reference "#PWR05") (unit 1)
         )
       )
-      (project "m5stack_board_dynamixel_ttl_rs3485"
+      (project "m5stack_board_feetech_ttl_rs3485"
         (path "/29a88121-680b-4e5a-b555-96da8c0e0c77"
           (reference "#PWR04") (unit 1)
         )
@@ -2053,7 +2053,7 @@
           (reference "#FLG0105") (unit 1)
         )
       )
-      (project "m5stack_board_dynamixel_ttl_rs3485"
+      (project "m5stack_board_feetech_ttl_rs3485"
         (path "/29a88121-680b-4e5a-b555-96da8c0e0c77"
           (reference "#FLG01") (unit 1)
         )
@@ -2087,7 +2087,7 @@
           (reference "R4") (unit 1)
         )
       )
-      (project "m5stack_board_dynamixel_ttl_rs3485"
+      (project "m5stack_board_feetech_ttl_rs3485"
         (path "/29a88121-680b-4e5a-b555-96da8c0e0c77"
           (reference "R4") (unit 1)
         )
@@ -2113,7 +2113,7 @@
     )
     (pin "1" (uuid c9811bf5-447a-4d97-b385-83c3a98f4598))
     (instances
-      (project "m5stack_board_dynamixel_ttl_rs3485"
+      (project "m5stack_board_feetech_ttl_rs3485"
         (path "/29a88121-680b-4e5a-b555-96da8c0e0c77"
           (reference "#PWR08") (unit 1)
         )
@@ -2143,7 +2143,7 @@
     (pin "2" (uuid 67781a4b-ba9a-416b-af48-4f8daebffd65))
     (pin "3" (uuid 9dc1850e-1f82-48f1-92c2-23d555a1b28f))
     (instances
-      (project "m5stack_board_dynamixel_ttl_rs3485"
+      (project "m5stack_board_feetech_ttl_rs3485"
         (path "/29a88121-680b-4e5a-b555-96da8c0e0c77"
           (reference "J5") (unit 1)
         )
@@ -2191,7 +2191,7 @@
     )
     (pin "1" (uuid 1d5d356b-b5f3-47d5-b20e-e611e3fd1cfc))
     (instances
-      (project "m5stack_board_dynamixel_ttl_rs3485"
+      (project "m5stack_board_feetech_ttl_rs3485"
         (path "/29a88121-680b-4e5a-b555-96da8c0e0c77"
           (reference "#PWR022") (unit 1)
         )
@@ -2220,7 +2220,7 @@
     (pin "2" (uuid 4cd2ce85-b39e-41e0-bf5e-53bf32e72fae))
     (pin "3" (uuid f16b0159-d310-487c-b3b8-662eb5fa1095))
     (instances
-      (project "m5stack_board_dynamixel_ttl_rs3485"
+      (project "m5stack_board_feetech_ttl_rs3485"
         (path "/29a88121-680b-4e5a-b555-96da8c0e0c77"
           (reference "J6") (unit 1)
         )
@@ -2268,7 +2268,7 @@
     )
     (pin "1" (uuid bd729767-324e-4d34-a1c1-89b83b3ef5ce))
     (instances
-      (project "m5stack_board_dynamixel_ttl_rs3485"
+      (project "m5stack_board_feetech_ttl_rs3485"
         (path "/29a88121-680b-4e5a-b555-96da8c0e0c77"
           (reference "#PWR023") (unit 1)
         )
@@ -2297,7 +2297,7 @@
     (pin "2" (uuid 1757a415-985f-4534-bd2a-8d8f5154d0de))
     (pin "3" (uuid e3af034e-02cc-48f2-ab9e-6c8c5096f403))
     (instances
-      (project "m5stack_board_dynamixel_ttl_rs3485"
+      (project "m5stack_board_feetech_ttl_rs3485"
         (path "/29a88121-680b-4e5a-b555-96da8c0e0c77"
           (reference "J7") (unit 1)
         )
@@ -2345,7 +2345,7 @@
     )
     (pin "1" (uuid e84f7569-1e16-4012-b148-fd96cbaeae14))
     (instances
-      (project "m5stack_board_dynamixel_ttl_rs3485"
+      (project "m5stack_board_feetech_ttl_rs3485"
         (path "/29a88121-680b-4e5a-b555-96da8c0e0c77"
           (reference "#PWR024") (unit 1)
         )
@@ -2374,7 +2374,7 @@
     (pin "2" (uuid bb307b6d-5c16-4043-b62d-5e81501a0787))
     (pin "3" (uuid 19eca141-83f0-473b-ab56-49a68fff2c79))
     (instances
-      (project "m5stack_board_dynamixel_ttl_rs3485"
+      (project "m5stack_board_feetech_ttl_rs3485"
         (path "/29a88121-680b-4e5a-b555-96da8c0e0c77"
           (reference "J8") (unit 1)
         )
@@ -2422,7 +2422,7 @@
     )
     (pin "1" (uuid 8f37ed59-b220-444b-b2a8-1d4ed33e3dc8))
     (instances
-      (project "m5stack_board_dynamixel_ttl_rs3485"
+      (project "m5stack_board_feetech_ttl_rs3485"
         (path "/29a88121-680b-4e5a-b555-96da8c0e0c77"
           (reference "#PWR025") (unit 1)
         )
@@ -2451,7 +2451,7 @@
     (pin "2" (uuid 996fb796-2d3f-4d32-a7d5-33ed7290b5f7))
     (pin "3" (uuid 3baa9372-608e-46be-998a-4720cc668a3a))
     (instances
-      (project "m5stack_board_dynamixel_ttl_rs3485"
+      (project "m5stack_board_feetech_ttl_rs3485"
         (path "/29a88121-680b-4e5a-b555-96da8c0e0c77"
           (reference "J9") (unit 1)
         )
@@ -2499,7 +2499,7 @@
     )
     (pin "1" (uuid 9ff67f27-7bb9-4aec-a4ba-d9f4d7a0b06e))
     (instances
-      (project "m5stack_board_dynamixel_ttl_rs3485"
+      (project "m5stack_board_feetech_ttl_rs3485"
         (path "/29a88121-680b-4e5a-b555-96da8c0e0c77"
           (reference "#PWR026") (unit 1)
         )
@@ -2528,7 +2528,7 @@
     (pin "2" (uuid 9f1d6f15-af2d-417a-a957-bfceaaaccf9d))
     (pin "3" (uuid 46e5f451-98f1-4fdc-a1ea-1f3706fc6eaf))
     (instances
-      (project "m5stack_board_dynamixel_ttl_rs3485"
+      (project "m5stack_board_feetech_ttl_rs3485"
         (path "/29a88121-680b-4e5a-b555-96da8c0e0c77"
           (reference "J10") (unit 1)
         )
@@ -2576,7 +2576,7 @@
     )
     (pin "1" (uuid 6544c6ee-4174-4883-8384-c91ed7ad61b1))
     (instances
-      (project "m5stack_board_dynamixel_ttl_rs3485"
+      (project "m5stack_board_feetech_ttl_rs3485"
         (path "/29a88121-680b-4e5a-b555-96da8c0e0c77"
           (reference "#PWR027") (unit 1)
         )
@@ -2642,7 +2642,7 @@
     (pin "1" (uuid 19c2dbf5-7a96-48d1-8b7d-c9c38ee3c198))
     (pin "2" (uuid 10203008-4f21-4bdd-96de-8f4ea6ea2363))
     (instances
-      (project "m5stack_board_dynamixel_ttl_rs3485"
+      (project "m5stack_board_feetech_ttl_rs3485"
         (path "/29a88121-680b-4e5a-b555-96da8c0e0c77"
           (reference "C4") (unit 1)
         )
@@ -2667,7 +2667,7 @@
     )
     (pin "1" (uuid d8d16e2f-325f-4e9b-abf6-c04e72c71803))
     (instances
-      (project "m5stack_board_dynamixel_ttl_rs3485"
+      (project "m5stack_board_feetech_ttl_rs3485"
         (path "/29a88121-680b-4e5a-b555-96da8c0e0c77"
           (reference "#PWR028") (unit 1)
         )

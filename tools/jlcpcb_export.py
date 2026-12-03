@@ -37,7 +37,7 @@ import zipfile
 import pcbnew
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BOARD = os.path.join(ROOT, 'm5stack_board_dynamixel_ttl_rs3485.kicad_pcb')
+BOARD = os.path.join(ROOT, 'm5stack_board_feetech_ttl_rs3485.kicad_pcb')
 VERSION = 'v3.0-feetech'
 OUT = os.path.join(ROOT, 'production', VERSION)
 LAND = os.path.join(ROOT, 'tools', 'jlc_land_patterns.pretty')

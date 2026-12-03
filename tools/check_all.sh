@@ -7,7 +7,7 @@
 # KICAD_CLI and KICAD_PYTHON override the KiCad 9 paths (default: the macOS application bundle).
 set -u
 cd "$(dirname "$0")/.."
-N=m5stack_board_dynamixel_ttl_rs3485
+N=m5stack_board_feetech_ttl_rs3485
 KC=${KICAD_CLI:-/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli}
 PY=${KICAD_PYTHON:-/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3}
 OUT=production/checks

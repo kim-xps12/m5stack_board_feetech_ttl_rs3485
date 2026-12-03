@@ -58,7 +58,7 @@
     "ssh_key": ""
   },
   "meta": {
-    "filename": "m5stack_board_dynamixel_ttl_rs3485.kicad_prl",
+    "filename": "m5stack_board_feetech_ttl_rs3485.kicad_prl",
     "version": 5
   },
   "net_inspector_panel": {
