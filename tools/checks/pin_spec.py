@@ -54,10 +54,14 @@ SWAPPABLE = {'R1', 'R2', 'R3', 'R4', 'R5', 'C1', 'C2', 'C3'}   # not C4 (polaris
 # front silkscreen: (text, ref, pin or one pin per word in reading order)
 LABELS = [('Tx', 'J2', '4'), ('Rx', 'J2', '3'), ('V', 'J2', '2'), ('G', 'J2', '1'),   # each under its pin
           ('V+', 'J1', '1'), ('GND', 'J1', '2'),   # servo power in
+          # servo pins, one set per column under the lower connector (both connectors of a column face the same
+          # way). Seen from the front every column is GND, V+, SIG from the left: J7/J8 are turned 180 deg, so
+          # their pin 1 (SIG in the HD-1910 datasheet) is on the right.
+          ('GND', 'J6', '1'), ('V+', 'J6', '2'), ('SIG', 'J6', '3'),
+          ('GND', 'J8', '3'), ('V+', 'J8', '2'), ('SIG', 'J8', '1'),
+          ('GND', 'J10', '1'), ('V+', 'J10', '2'), ('SIG', 'J10', '3'),
           ('STS3215', 'J5', '2'), ('HD-1910', 'J8', '2'), ('HL-2915', 'J9', '2')]   # model names in their column
-LABEL_RANGE = 4.5
+LABEL_RANGE = 5.5   # the J8 body reaches 3.85 mm below its pins; its labels sit 5.1 mm from them
 
-# back silkscreen: pin tables
-PIN_TABLES = [('B.Silkscreen', 'HD-1910: SIG/V+/GND', ['J7', 'J8']),
-              ('B.Silkscreen', 'PIN 1/2/3  STS3215, HL-2915: GND/V+/SIG', ['J5', 'J6', 'J9', 'J10'])]
-NET_NAMES = {'GND': 'GND', 'V+': '/BAT', 'SIG': '/signal'}   # servo power is printed V+ (user's choice 2026-12-04)
+# The back silkscreen printed the pin numbers ("PIN 1/2/3 STS3215, HL-2915: GND/V+/SIG", "HD-1910: SIG/V+/GND")
+# until 2026-12-04; the user had them removed when the front got the pin names (docs/design.md section 4).
