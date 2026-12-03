@@ -8,8 +8,10 @@ Sources:
   1 Signal / 2 Vcc / 3 GND; HL-2915-C001 PH1.25-3P 1 GND / 2 Vcc / 3 Signal (Feetech datasheets, 6-7).
 - J2: Megastar ZX-HY2.0-4PZZ numbered as the JLCPCB land pattern: 1 GND, 2 +5V, 3 M5_TX (the M5Stack sends,
   this board receives), 4 M5_RX (this board sends, the M5Stack receives); the pin order of board v2.0. The silk
-  names the pins from this board's side, as the M5Stack Unit docs do (Unit GPS: yellow UART_RX, white UART_TX):
-  seen from the front, left to right Tx Rx V G (pins 4 3 2 1). Board v2.0 printed them from the M5Stack side.
+  names the pins from this board's side, as the M5Stack Unit docs do (Unit GPS: yellow UART_RX, white UART_TX).
+  The CoreS3 body prints PORT.C as R T V G from the left: its T (TX, G17) is next to 5V and meets pin 3 here.
+  This board's silk, seen from the front, left to right: Tx Rx V G (pins 4 3 2 1). Board v2.0 printed them from
+  the M5Stack side.
 - U1 MAX3485EESA+T (C9943), SO-8: 1 RO, 2 /RE, 3 DE, 4 DI, 5 GND, 6 A, 7 B, 8 VCC (Maxim MAX3483E-MAX3491E datasheet p.6, Pin Description).
 - U2 XC6206P332MR-G (C5446), SOT-23: 1 VSS, 2 VOUT, 3 VIN (Torex XC6206 datasheet p.2/17, PIN ASSIGNMENT).
 - Q1 2SA1162 (C181059, JSCJ), SOT-23: 1 base, 2 emitter, 3 collector (JSCJ datasheet rev. C 2014-10, p.1).
