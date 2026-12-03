@@ -12,7 +12,6 @@ KC=${KICAD_CLI:-/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli}
 PY=${KICAD_PYTHON:-/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3}
 OUT=production/checks
 PROD=production/v3.0-feetech
-ERC_WARNINGS_KNOWN=20   # 18 lib_symbol_mismatch (symbols embedded by KiCad 7), 1 endpoint_off_grid, 1 lib_symbol_issues
 mkdir -p "$OUT"
 fail=0
 quiet() { grep -v "wxApp\|memory leak\|assert\|Debug\|Fontconfig"; }
@@ -28,14 +27,13 @@ echo "== DRC (with schematic parity, all severities)"
 $KC pcb drc --schematic-parity --severity-all --exit-code-violations -o "$OUT/drc.rpt" $N.kicad_pcb >/dev/null 2>&1 || fail=1
 grep "^\*\* Found" "$OUT/drc.rpt"
 
-echo "== ERC (errors: 0; warnings: not more than $ERC_WARNINGS_KNOWN)"
+echo "== ERC (errors and warnings: 0)"
 $KC sch erc --severity-all --format json -o "$OUT/erc.json" $N.kicad_sch >/dev/null 2>&1
-/usr/bin/python3 - "$OUT/erc.json" "$ERC_WARNINGS_KNOWN" <<'EOF' || fail=1
+/usr/bin/python3 - "$OUT/erc.json" <<'EOF' || fail=1
 import json, sys
-d = json.load(open(sys.argv[1])); v = [x for s in d['sheets'] for x in s['violations']]
-err = sum(x['severity'] == 'error' for x in v); warn = sum(x['severity'] == 'warning' for x in v)
-print('errors %d, warnings %d' % (err, warn))
-sys.exit(1 if err or warn > int(sys.argv[2]) else 0)
+v = [x for s in json.load(open(sys.argv[1]))['sheets'] for x in s['violations']]
+print('errors %d, warnings %d' % (sum(x['severity'] == 'error' for x in v), sum(x['severity'] == 'warning' for x in v)))
+sys.exit(1 if v else 0)
 EOF
 
 echo "== zone fills saved = fresh refill"

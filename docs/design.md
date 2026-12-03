@@ -60,7 +60,12 @@
 ## 6. 回路図
 
 - KiCad 7 の形式（version 20230121）のまま．C4 は `work/kicad/add_c4.py` で `Device:C_Polarized` を埋め込んで足した．
-- ERC はエラー 0，警告 20（KiCad 7 で埋め込んだ記号と今のライブラリの違い 18，接続グリッドから外れた配線 1，`bsl_symbols` ライブラリの未登録 1）．
+- ERC は 0 件（2026-12-04，`work/kicad/fix_erc.py`．兄弟の基板 `m5stack_board_feetech_sts_rs3485` と同じ直し方）．回路のつながりは変えていない（`regdiff.py` で回路図のピンとネット，基板の差分 0．回路図の画像の差は J1 の BAT ラベルだけ）．
+  - 接続グリッドから外れた配線 1 件：J1 の BAT ラベルと線の端が y 92.075（格子 1.27 mm から 0.635 mm ずれ）．y 91.44 に動かした．
+  - 電源の記号（GND，+5V，+3.3V）とライブラリの違い 15 件：埋め込んだ写しを KiCad 9 のライブラリの定義に替えた（ピンの位置は同じ）．
+  - U2 XC6206PxxxMR とライブラリの違い 1 件：KiCad 9 では APE8865N-12-HF-3 から派生した記号で，ピン（3 VI，2 VO，1 GND）の番号と位置は同じ．KiCad 9 の定義を平たくして埋め込んだ．
+  - U1 MAX3485 とライブラリの違い 1 件，Q1 の `bsl_symbols`（作者の個人ライブラリ）が見つからない 1 件：KiCad 9 の MAX3485 は 5 本のピンの位置が違う（兄弟の基板で確認）．両方を描いたまま，プロジェクトの `Library.kicad_sym` に移した（`Library:MAX3485`，`Library:2SA1162`．`kicad-cli sym upgrade` で KiCad 9 の形式）．
+  - JP1（廃止）の記号 `Jumper:Jumper_2_Open` の写しが，使われないまま残っていたので消した．
 
 ## 7. 図
 
@@ -90,7 +95,6 @@
 
 - 付属ケーブルと純正 Molex 53047（J9/J10）の嵌合は実物で未確認．
 - サーボをつないで電源を入れる確認は，どの機種もまだ．
-- ERC の警告 20 件（§6）を 0 にする（兄弟の基板と同じ決まり）．
 - 全部品の全ピンのネットを，データシートの仕様表と照合する検査（兄弟の基板の `pincheck.py`）はまだ作っていない．
 - README の画像（Appearance，Schematics，Pin assign，Layout）は v2.0 のまま．
 - JLCPCB の設計ルール（`.kicad_dru`）を入れていない（兄弟の基板は入れている）．harness の `jlcpcb.kicad_dru` をゾーンの逃げ 0.3 mm にして写しで DRC を回すと（2026-12-03），12 件出る．
