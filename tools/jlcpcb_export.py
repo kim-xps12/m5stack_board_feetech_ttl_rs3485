@@ -21,7 +21,7 @@ JLCPCB pads sit further out); the part centre is the same. The script exits with
 a land pattern is missing or a part has no LCSC number; the CPL check is written to cpl_check.txt.
 
 Land patterns were fetched with easyeda2kicad (https://github.com/uPesy/easyeda2kicad.py), e.g.
-    easyeda2kicad --footprint --lcsc_id=C9943 --output <dir>/ez
+    easyeda2kicad --footprint --lcsc_id=C8963 --output <dir>/ez
 renamed to the LCSC number, without the 3D model line. Fetch them again when a part changes, find the
 correction again and run this script; then check the placement preview when ordering.
 """
@@ -49,7 +49,7 @@ KICAD_CLI = os.environ.get('KICAD_CLI', '/Applications/KiCad/KiCad.app/Contents/
 # HY2.0-4P_1x04_P2.00mm_Vertical follows the land pattern: pin 1 = GND at the right end, origin at the centre
 # of the pin row).
 CORRECTION = {
-    'C9943': (270, (0, 0)),        # MAX3485EESA+T, SOIC-8: land pattern "...-BL", pin 1 at the lower left
+    'C8963': (270, (0, 0)),        # SP3485EN-L/TR, SOIC-8: land pattern "...-BL", pin 1 at the lower left
     'C5446': (180, (0, 0)),        # XC6206P332MR, SOT-23: land pattern "...-BR"
     'C181059': (180, (0, 0)),      # 2SA1162, SOT-23
     'C158012': (180, (1.25, 0)),   # JST B2B-XH-A: pin 1 on the other side, origin at the centre of the pin row

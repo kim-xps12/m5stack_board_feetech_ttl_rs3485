@@ -12,7 +12,9 @@ Sources:
   The CoreS3 body prints PORT.C as R T V G from the left: its T (TX, G17) is next to 5V and meets pin 3 here.
   This board's silk, seen from the front, left to right: Tx Rx V G (pins 4 3 2 1). Board v2.0 printed them from
   the M5Stack side.
-- U1 MAX3485EESA+T (C9943), SO-8: 1 RO, 2 /RE, 3 DE, 4 DI, 5 GND, 6 A, 7 B, 8 VCC (Maxim MAX3483E-MAX3491E datasheet p.6, Pin Description).
+- U1 SP3485EN-L/TR (C8963), SOIC-8: 1 RO, 2 /RE, 3 DE, 4 DI, 5 GND, 6 A (non-inverting), 7 B (inverting), 8 VCC
+  (MaxLinear SP3485 datasheet Rev. 2.0.2, p.4, Pin Functions). It replaced MAX3485EESA+T (C9943) on 2026-12-04, which has
+  the same pins (Maxim MAX3483E-MAX3491E datasheet p.6); the schematic symbol is still Library:MAX3485.
 - U2 XC6206P332MR-G (C5446), SOT-23: 1 VSS, 2 VOUT, 3 VIN (Torex XC6206 datasheet p.2/17, PIN ASSIGNMENT).
 - Q1 2SA1162 (C181059, JSCJ), SOT-23: 1 base, 2 emitter, 3 collector (JSCJ datasheet rev. C 2014-10, p.1).
 - C4 aluminium electrolytic: pad 1 is + (KiCad CP_Elec and the LCSC land pattern; docs/design.md §5).
@@ -32,7 +34,7 @@ SPEC = {
     'J7': ('C590678', SVG), 'J8': ('C590678', SVG),                                       # HD-1910: AMP CT
     'J9': ('C122442', GVS), 'J10': ('C122442', GVS),                                      # HL-2915: PicoBlade
     # ICs
-    'U1': ('C9943', {'1': ('/M5_RX', 'RO'), '2': ('Net-(Q1-C)', '~{RE}'), '3': ('Net-(Q1-C)', 'DE'),
+    'U1': ('C8963', {'1': ('/M5_RX', 'RO'), '2': ('Net-(Q1-C)', '~{RE}'), '3': ('Net-(Q1-C)', 'DE'),
                      '4': ('/M5_TX', 'DI'), '5': ('GND', 'GND'), '6': ('/signal', 'A'),
                      '7': ('Net-(U1-B)', 'B'), '8': ('+3.3V', 'VCC')}),
     'U2': ('C5446', {'1': ('GND', 'GND'), '2': ('+3.3V', 'VO'), '3': ('+5V', 'VI')}),

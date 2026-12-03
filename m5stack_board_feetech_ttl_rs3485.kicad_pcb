@@ -5262,7 +5262,7 @@
 				)
 			)
 		)
-		(property "Value" "MAX3485EESA+T"
+		(property "Value" "SP3485EN-L/TR"
 			(at 0 3.4 0)
 			(layer "F.Fab")
 			(uuid "19b40f80-689d-4b3c-b4b9-b57b0b8acb45")
@@ -5297,7 +5297,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C9943"
+		(property "LCSC" "C8963"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
