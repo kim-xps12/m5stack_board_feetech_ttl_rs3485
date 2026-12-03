@@ -47,6 +47,12 @@
 	(condition "A.Type == 'Pad' || B.Type == 'Pad'")
 	(constraint silk_clearance (min 0.15mm)))
 
+# JLCPCB's silkscreen guide says silkscreen over vias is removed; its via-covering page says it prints over tented
+# vias. Keep it off the vias like off the pads
+(rule "JLCPCB: via to silkscreen 0.15 mm"
+	(condition "A.Type == 'Via' || B.Type == 'Via'")
+	(constraint silk_clearance (min 0.15mm)))
+
 # Exception for a module with castellated edge pads (XIAO and the like) that must sit on the board edge:
 # give its footprint the component class CastellatedModule, then
 # (rule "Castellated module at the edge"

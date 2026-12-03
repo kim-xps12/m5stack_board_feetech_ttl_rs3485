@@ -48,12 +48,12 @@ SPEC = {
 SWAPPABLE = {'R1', 'R2', 'R3', 'R4', 'R5', 'C1', 'C2', 'C3'}   # not C4 (polarised)
 
 # front silkscreen: (text, ref, pin or one pin per word in reading order)
-LABELS = [('Rx Tx V G', 'J2', ['4', '3', '2', '1']),
-          ('BAT', 'J1', '1'),
+LABELS = [('Rx', 'J2', '4'), ('Tx', 'J2', '3'), ('V', 'J2', '2'), ('G', 'J2', '1'),   # each under its pin
+          ('V+', 'J1', '1'), ('GND', 'J1', '2'),   # servo power in
           ('STS3215', 'J5', '2'), ('HD-1910', 'J8', '2'), ('HL-2915', 'J9', '2')]   # model names in their column
 LABEL_RANGE = 4.5
 
 # back silkscreen: pin tables
-PIN_TABLES = [('B.Silkscreen', 'HD-1910: SIG/BAT/GND', ['J7', 'J8']),
-              ('B.Silkscreen', 'PIN 1/2/3  STS3215, HL-2915: GND/BAT/SIG', ['J5', 'J6', 'J9', 'J10'])]
-NET_NAMES = {'GND': 'GND', 'BAT': '/BAT', 'SIG': '/signal'}
+PIN_TABLES = [('B.Silkscreen', 'HD-1910: SIG/V+/GND', ['J7', 'J8']),
+              ('B.Silkscreen', 'PIN 1/2/3  STS3215, HL-2915: GND/V+/SIG', ['J5', 'J6', 'J9', 'J10'])]
+NET_NAMES = {'GND': 'GND', 'V+': '/BAT', 'SIG': '/signal'}   # servo power is printed V+ (user's choice 2026-12-04)
