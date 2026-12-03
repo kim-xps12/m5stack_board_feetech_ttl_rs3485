@@ -4,9 +4,7 @@
 
 M5Stack から Feetech のシリアルバスサーボ（STS3215，HD-1910，HL-2915）を動かすための基板です．KiCad 9 で設計しました．1 枚でどの機種にも対応できるよう，機種ごとのコネクタを 2 個ずつ載せています．**一度につなぐサーボは 1 種類だけです**（電源の電圧が機種で違うため）．
 
-この基板は，DYNAMIXEL 用の基板 [m5stack_board_dynamixel_ttl_rs3485](https://github.com/kim-xps12/m5stack_board_dynamixel_ttl_rs3485) の v2.0 を元に作りました．版の番号は v1.0 から付け直しました（元のリポジトリで作っていた間は v3.0 と呼んでいました）．このリポジトリの最初のコミットが元の基板のファイルで，その後のコミットが Feetech 用に作り直した履歴です．
-
-**状態**: 発注の前です．製造と，サーボをつないだ動作の確認はまだしていません．
+この基板は，DYNAMIXEL 用の基板 [m5stack_board_dynamixel_ttl_rs3485](https://github.com/kim-xps12/m5stack_board_dynamixel_ttl_rs3485) の v2.0 を元に作りました．
 
 ## 画像
 
@@ -28,6 +26,10 @@ M5Stack から Feetech のシリアルバスサーボ（STS3215，HD-1910，HL-2
 - U1 SP3485EN（3.3 V の RS-485 トランシーバ．MAX3485 とピン配置が同じ）で，M5Stack の UART とサーボの半二重の信号線をつなぎます．送信の切り替えは，M5Stack の TX の信号で Q1（S8550）が自動で行います．
 - U2 XC6206（+5V → +3.3V）が U1 などに電源を供給します．M5Stack の 5 V（J2）は U2 にだけ使い，サーボの電源とはつながっていません．
 - サーボの電源は J1 から入れます．C4（100 µF・35 V のアルミ電解）は，サーボの電流の急な変化で電圧が下がるのを抑えるコンデンサで，J1 のすぐ隣にあります．
+
+## 寸法
+
+![寸法図（外形，角の R，取付穴の位置と直径）](docs/images/dimensions.png)
 
 ## コネクタ
 
@@ -87,7 +89,7 @@ JLCPCB は，LCSC の部品ごとのランドパターン（EasyEDA のフット
 
 ## 3D モデル
 
-コネクタの 3D モデル（STEP）は，LCSC（EasyEDA）が配布しているもので，再配布してよいかが分からないためリポジトリに含めていません．3D ビューアで表示するには，リポジトリのルートで次を実行してください．`Library.3dshapes/` に保存されます（easyeda2kicad 1.0.1 で確認）．
+コネクタの 3D モデル（STEP）は，LCSC（EasyEDA）が配布しているもので，リポジトリに含めていません．3D ビューアで表示するにはリポジトリのルートで次を実行してください．`Library.3dshapes/` に保存されます（easyeda2kicad 1.0.1 で確認）．
 
 ```
 pip install easyeda2kicad

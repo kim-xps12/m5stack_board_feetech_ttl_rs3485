@@ -17,6 +17,7 @@ M5Stack から Feetech のシリアルバスサーボ（STS3215，HD-1910，HL-2
 ```bash
 tools/check_all.sh   # 変更のたびに実行し，最後が "== ALL OK" であることを確かめる（約 15 秒）
 /Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 tools/jlcpcb_export.py   # 発注ファイルだけ作る
+/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 tools/render_dimensions.py   # 寸法図 docs/images/dimensions.png を作る（外形か取付穴を変えたら）
 ```
 
 - `check_all.sh` は次を順に実行する．結果は `production/checks/` に残る．
