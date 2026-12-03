@@ -4,9 +4,7 @@
 
 M5Stack から Feetech のシリアルバスサーボ（STS3215，HD-1910，HL-2915）を動かすための基板です．KiCad 9 で設計しました．1 枚でどの機種にも対応できるよう，機種ごとのコネクタを 2 個ずつ載せています．**一度につなぐサーボは 1 種類だけです**（電源の電圧が機種で違うため）．
 
-この基板は，DYNAMIXEL 用の基板 [m5stack_board_dynamixel_ttl_rs3485](https://github.com/kim-xps12/m5stack_board_dynamixel_ttl_rs3485) の v2.0 を元に作りました．版の番号は v1.0 から付け直しました（元のリポジトリで作っていた間は v3.0 と呼んでいました）．このリポジトリの最初のコミットが元の基板のファイルで，その後のコミットが Feetech 用に作り直した履歴です．
-
-**状態**: 発注の前です．製造と，サーボをつないだ動作の確認はまだしていません．
+この基板は，DYNAMIXEL 用の基板 [m5stack_board_dynamixel_ttl_rs3485](https://github.com/kim-xps12/m5stack_board_dynamixel_ttl_rs3485) の v2.0 を元に作りました．
 
 ## 画像
 
@@ -87,7 +85,7 @@ JLCPCB は，LCSC の部品ごとのランドパターン（EasyEDA のフット
 
 ## 3D モデル
 
-コネクタの 3D モデル（STEP）は，LCSC（EasyEDA）が配布しているもので，再配布してよいかが分からないためリポジトリに含めていません．3D ビューアで表示するには，リポジトリのルートで次を実行してください．`Library.3dshapes/` に保存されます（easyeda2kicad 1.0.1 で確認）．
+コネクタの 3D モデル（STEP）は，LCSC（EasyEDA）が配布しているもので，リポジトリに含めていません．3D ビューアで表示するにはリポジトリのルートで次を実行してください．`Library.3dshapes/` に保存されます（easyeda2kicad 1.0.1 で確認）．
 
 ```
 pip install easyeda2kicad
