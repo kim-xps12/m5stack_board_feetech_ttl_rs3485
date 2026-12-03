@@ -51,7 +51,7 @@ KICAD_CLI = os.environ.get('KICAD_CLI', '/Applications/KiCad/KiCad.app/Contents/
 CORRECTION = {
     'C8963': (270, (0, 0)),        # SP3485EN-L/TR, SOIC-8: land pattern "...-BL", pin 1 at the lower left
     'C5446': (180, (0, 0)),        # XC6206P332MR, SOT-23: land pattern "...-BR"
-    'C181059': (180, (0, 0)),      # 2SA1162, SOT-23
+    'C105432': (180, (0, 0)),      # S8550, SOT-23: same land pattern as the 2SA1162 (C181059) it replaced
     'C158012': (180, (1.25, 0)),   # JST B2B-XH-A: pin 1 on the other side, origin at the centre of the pin row
     'C45581067': (180, (2.5, 0)),  # Molex 22035035 Mini-SPOX: same
     'C590678': (180, (2.0, 0)),    # TE 292133-3 AMP CT: same

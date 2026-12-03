@@ -37,7 +37,7 @@ tools/check_all.sh   # 変更のたびに実行し，最後が "== ALL OK" で�
   - 基板を KiCad で直接直したら，以後スクリプトは再実行しない（直接の変更が消える）．どちらで直したかを `docs/design.md` に書く．
 - **書き換える前**: `~*.lck` があれば，ユーザが KiCad で開いている．ファイルを書き換える前にユーザに伝える．
 - **pcbnew で保存するとき**: 保存の前にゾーンを塗り直す（`pcbnew.ZONE_FILLER(board).Fill(board.Zones())`）．銅箔の角の面取りを足したら，もう一度塗り直す．保存で `.kicad_pro` が書き直されたら，意図しない差分を戻す．
-- **回路図**: KiCad 7 の形式（version 20230121）．スクリプトで記号を足すときは，その書式で `lib_symbols` に記号を埋め込む（`work/kicad/add_c4.py` が例）．KiCad 標準にない記号（U1 の MAX3485．U1 の部品は同じピン配置の SP3485EN，Q1 の 2SA1162）はプロジェクトの `Library.kicad_sym`（`sym-lib-table` で `Library`）にある．
+- **回路図**: KiCad 7 の形式（version 20230121）．スクリプトで記号を足すときは，その書式で `lib_symbols` に記号を埋め込む（`work/kicad/add_c4.py` が例）．KiCad 標準にない記号（U1 の MAX3485，Q1 の 2SA1162．部品はそれぞれ同じピン配置の SP3485EN と S8550）はプロジェクトの `Library.kicad_sym`（`sym-lib-table` で `Library`）にある．
 - **部品を足すとき**: `LCSC` フィールドに品番を入れる．JLCPCB のランドパターンを `tools/jlc_land_patterns.pretty/<LCSC>.kicad_mod` に取り（3D モデルの行は丸ごと消す），`tools/jlcpcb_export.py` の `CORRECTION` を求め直す（作者の harness の `pcb-layout/scripts/jlc_fit.py` で当てはめる）．極性のある部品は，KiCad と LCSC の 1 番ピンが同じ側かを確かめる．`tools/checks/pin_spec.py` に，データシートのピン配置を出典付きで書く．
 - **部品，ピン配置，ネットを意図して変えたら**: 先に `tools/checks/pin_spec.py` をデータシートから直す．回路図から写さない（写すと誤りも写る）．
 - **DRC と ERC**: 警告も含めて 0 件を保つ．

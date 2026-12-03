@@ -142,7 +142,7 @@
 				)
 			)
 		)
-		(property "Value" "2SA1162"
+		(property "Value" "S8550"
 			(at 0 2.4 0)
 			(layer "F.Fab")
 			(uuid "677515dc-3d61-4082-a645-680dc80167bb")
@@ -177,7 +177,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C181059"
+		(property "LCSC" "C105432"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)

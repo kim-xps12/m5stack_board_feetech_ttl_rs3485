@@ -16,7 +16,9 @@ Sources:
   (MaxLinear SP3485 datasheet Rev. 2.0.2, p.4, Pin Functions). It replaced MAX3485EESA+T (C9943) on 2026-12-04, which has
   the same pins (Maxim MAX3483E-MAX3491E datasheet p.6); the schematic symbol is still Library:MAX3485.
 - U2 XC6206P332MR-G (C5446), SOT-23: 1 VSS, 2 VOUT, 3 VIN (Torex XC6206 datasheet p.2/17, PIN ASSIGNMENT).
-- Q1 2SA1162 (C181059, JSCJ), SOT-23: 1 base, 2 emitter, 3 collector (JSCJ datasheet rev. C 2014-10, p.1).
+- Q1 S8550 (C105432, JCET/CJ, hFE rank L 120-200), SOT-23: 1 base, 2 emitter, 3 collector (CJ S8550 datasheet rev. D
+  2014-10, p.1). It replaced 2SA1162 (C181059, JSCJ) on 2026-12-04, which has the same pins (JSCJ datasheet rev. C
+  2014-10, p.1); the schematic symbol is still Library:2SA1162.
 - C4 aluminium electrolytic: pad 1 is + (KiCad CP_Elec and the LCSC land pattern; docs/design.md §5).
 """
 SKIP = ('H',)   # mounting holes H1-H4 are only on the board
@@ -39,7 +41,7 @@ SPEC = {
                      '7': ('Net-(U1-B)', 'B'), '8': ('+3.3V', 'VCC')}),
     'U2': ('C5446', {'1': ('GND', 'GND'), '2': ('+3.3V', 'VO'), '3': ('+5V', 'VI')}),
     # transmit enable: host TX low turns Q1 on, which drives DE and /RE high
-    'Q1': ('C181059', {'1': ('Net-(Q1-B)', 'B'), '2': ('+3.3V', 'E'), '3': ('Net-(Q1-C)', 'C')}),
+    'Q1': ('C105432', {'1': ('Net-(Q1-B)', 'B'), '2': ('+3.3V', 'E'), '3': ('Net-(Q1-C)', 'C')}),
     # passives
     'R1': ('C23234', {'1': ('/M5_TX', ''), '2': ('Net-(Q1-B)', '')}),      # 7.5k, Q1 base
     'R2': ('C4184', {'1': ('GND', ''), '2': ('Net-(Q1-C)', '')}),           # 20k, DE and /RE pull-down
