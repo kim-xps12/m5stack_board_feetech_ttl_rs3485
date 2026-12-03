@@ -83,25 +83,6 @@ KiCad のプラグインや，基板ファイルをそのまま JLCPCB にアッ
 
 To make the files for JLCPCB assembly (Gerber, BOM, CPL), run `tools/jlcpcb_export.py` with the Python bundled with KiCad 9 (command above). The files are written to `production/v3.0-feetech/`. The CPL is corrected for the JLCPCB land patterns and checked against them (pad and courtyard centres within 0.4 mm). Every component body is at least 2.5 mm from the board edge, as JLCPCB's assembly rules require (closest: J1, 3.0 mm with the KiCad outline; 2.9 mm or more with the outline of the LCSC land patterns). Silkscreen text is 1.0 mm high with a 0.15 mm stroke and silkscreen lines are 0.15 mm wide (JLCPCB's minimum for legible print). Copper corners are chamfered at 45 degrees (track bends, T-junctions, track-to-pad, -via and -pour joins, thermal-relief spoke roots, the corner notches); the chamfers are copper polygons in the board file, so fix them when you move tracks in KiCad. SMD GND pads are not joined to the pour; a track of the same width as on the other pad leads to a via or the pour (prevents tombstoning). Track widths by role: the servo signal 0.6 mm; logic signals around U1, resistors and Q1 0.4 mm; supply and GND of U1, U2 and C1-C3 0.5 mm (U1's GND pin 0.3 mm because of its land shape); servo power (BAT) 1.3-1.5 mm (0.8 mm between the J9/J10 pins). Copper of different nets is at least 0.2 mm apart; servo power (BAT) and the logic supply (+3.3V) are at least 0.6 mm apart (1.7 mm on the back) and do not run side by side. Nothing (parts, copper, silkscreen) lies within the 8 mm circle of an M3 flat washer around each mounting hole; the copper is cut back from each corner as a 9 x 9 mm rectangle with a 2 mm chamfer on its inner corner. Do not use KiCad plugins or a direct upload of the board file: they miss the corrections. Check the placement preview when ordering (U1 pin 1, the polarity of C4: + on the left, connectors).
 
-## Exammple code
-
-### Arduino IDE
-
-1. Dynamixel2Arduinoライブラリをインストールします．ROBOTIS e-manualを参照してください．
-    Install Dynamixel2Arduino library from ROBOTIS e-manual.
-   
-    ROBOTIS e-manual : [日本語](https://emanual.robotis.com/docs/en/software/arduino_ide_jp/), [English](https://emanual.robotis.com/docs/en/software/arduino_ide/)
-
-3. Arduino IDEで[同封のサンプルコード](example_m5core2_dynamixel_arduino_ide/example_m5core2_dynamixel_arduino_ide.ino)を開いて，M5Stack Core2へ書き込みます．
-    Open the enclosed [example code](example_m5core2_dynamixel_arduino_ide/example_m5core2_dynamixel_arduino_ide.ino) with Arduino IDE and write it to M5Stack Core2.
-
-4. [Usage](#usage) の動画を参考に配線して電源を投入してください．
-    Please refer to the Usage video to wire and turn on the power.
-
-### PlatformIO
-
-comming soon :)
-
 ## NOTE
 v3.0 では，プロジェクトで使うフットプリント（`HY2.0-4P_1x04_P2.00mm_Vertical`，`TE_AMP-CT_292133-3_1x03_P2.00mm_Vertical`，Molex Mini-SPOX と PicoBlade）をプロジェクト内のライブラリ `Library.pretty` に入れています．追加の設定なしで開けます．
 
