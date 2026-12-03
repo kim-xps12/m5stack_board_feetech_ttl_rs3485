@@ -12,9 +12,13 @@ Sources:
   The CoreS3 body prints PORT.C as R T V G from the left: its T (TX, G17) is next to 5V and meets pin 3 here.
   This board's silk, seen from the front, left to right: Tx Rx V G (pins 4 3 2 1). Board v2.0 printed them from
   the M5Stack side.
-- U1 MAX3485EESA+T (C9943), SO-8: 1 RO, 2 /RE, 3 DE, 4 DI, 5 GND, 6 A, 7 B, 8 VCC (Maxim MAX3483E-MAX3491E datasheet p.6, Pin Description).
+- U1 SP3485EN-L/TR (C8963), SOIC-8: 1 RO, 2 /RE, 3 DE, 4 DI, 5 GND, 6 A (non-inverting), 7 B (inverting), 8 VCC
+  (MaxLinear SP3485 datasheet Rev. 2.0.2, p.4, Pin Functions). It replaced MAX3485EESA+T (C9943) on 2026-12-04, which has
+  the same pins (Maxim MAX3483E-MAX3491E datasheet p.6); the schematic symbol is still Library:MAX3485.
 - U2 XC6206P332MR-G (C5446), SOT-23: 1 VSS, 2 VOUT, 3 VIN (Torex XC6206 datasheet p.2/17, PIN ASSIGNMENT).
-- Q1 2SA1162 (C181059, JSCJ), SOT-23: 1 base, 2 emitter, 3 collector (JSCJ datasheet rev. C 2014-10, p.1).
+- Q1 S8550 (C105432, JCET/CJ, hFE rank L 120-200), SOT-23: 1 base, 2 emitter, 3 collector (CJ S8550 datasheet rev. D
+  2014-10, p.1). It replaced 2SA1162 (C181059, JSCJ) on 2026-12-04, which has the same pins (JSCJ datasheet rev. C
+  2014-10, p.1); the schematic symbol is still Library:2SA1162.
 - C4 aluminium electrolytic: pad 1 is + (KiCad CP_Elec and the LCSC land pattern; docs/design.md §5).
 """
 SKIP = ('H',)   # mounting holes H1-H4 are only on the board
@@ -32,12 +36,12 @@ SPEC = {
     'J7': ('C590678', SVG), 'J8': ('C590678', SVG),                                       # HD-1910: AMP CT
     'J9': ('C122442', GVS), 'J10': ('C122442', GVS),                                      # HL-2915: PicoBlade
     # ICs
-    'U1': ('C9943', {'1': ('/M5_RX', 'RO'), '2': ('Net-(Q1-C)', '~{RE}'), '3': ('Net-(Q1-C)', 'DE'),
+    'U1': ('C8963', {'1': ('/M5_RX', 'RO'), '2': ('Net-(Q1-C)', '~{RE}'), '3': ('Net-(Q1-C)', 'DE'),
                      '4': ('/M5_TX', 'DI'), '5': ('GND', 'GND'), '6': ('/signal', 'A'),
                      '7': ('Net-(U1-B)', 'B'), '8': ('+3.3V', 'VCC')}),
     'U2': ('C5446', {'1': ('GND', 'GND'), '2': ('+3.3V', 'VO'), '3': ('+5V', 'VI')}),
     # transmit enable: host TX low turns Q1 on, which drives DE and /RE high
-    'Q1': ('C181059', {'1': ('Net-(Q1-B)', 'B'), '2': ('+3.3V', 'E'), '3': ('Net-(Q1-C)', 'C')}),
+    'Q1': ('C105432', {'1': ('Net-(Q1-B)', 'B'), '2': ('+3.3V', 'E'), '3': ('Net-(Q1-C)', 'C')}),
     # passives
     'R1': ('C23234', {'1': ('/M5_TX', ''), '2': ('Net-(Q1-B)', '')}),      # 7.5k, Q1 base
     'R2': ('C4184', {'1': ('GND', ''), '2': ('Net-(Q1-C)', '')}),           # 20k, DE and /RE pull-down
@@ -54,10 +58,14 @@ SWAPPABLE = {'R1', 'R2', 'R3', 'R4', 'R5', 'C1', 'C2', 'C3'}   # not C4 (polaris
 # front silkscreen: (text, ref, pin or one pin per word in reading order)
 LABELS = [('Tx', 'J2', '4'), ('Rx', 'J2', '3'), ('V', 'J2', '2'), ('G', 'J2', '1'),   # each under its pin
           ('V+', 'J1', '1'), ('GND', 'J1', '2'),   # servo power in
+          # servo pins, one set per column under the lower connector (both connectors of a column face the same
+          # way). Seen from the front every column is GND, V+, SIG from the left: J7/J8 are turned 180 deg, so
+          # their pin 1 (SIG in the HD-1910 datasheet) is on the right.
+          ('GND', 'J6', '1'), ('V+', 'J6', '2'), ('SIG', 'J6', '3'),
+          ('GND', 'J8', '3'), ('V+', 'J8', '2'), ('SIG', 'J8', '1'),
+          ('GND', 'J10', '1'), ('V+', 'J10', '2'), ('SIG', 'J10', '3'),
           ('STS3215', 'J5', '2'), ('HD-1910', 'J8', '2'), ('HL-2915', 'J9', '2')]   # model names in their column
-LABEL_RANGE = 4.5
+LABEL_RANGE = 5.5   # the J8 body reaches 3.85 mm below its pins; its labels sit 5.1 mm from them
 
-# back silkscreen: pin tables
-PIN_TABLES = [('B.Silkscreen', 'HD-1910: SIG/V+/GND', ['J7', 'J8']),
-              ('B.Silkscreen', 'PIN 1/2/3  STS3215, HL-2915: GND/V+/SIG', ['J5', 'J6', 'J9', 'J10'])]
-NET_NAMES = {'GND': 'GND', 'V+': '/BAT', 'SIG': '/signal'}   # servo power is printed V+ (user's choice 2026-12-04)
+# The back silkscreen printed the pin numbers ("PIN 1/2/3 STS3215, HL-2915: GND/V+/SIG", "HD-1910: SIG/V+/GND")
+# until 2026-12-04; the user had them removed when the front got the pin names (docs/design.md section 4).
