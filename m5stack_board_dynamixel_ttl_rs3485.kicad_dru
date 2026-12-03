@@ -1,0 +1,54 @@
+(version 1)
+# JLCPCB 2-layer, 1 oz copper: recommended values, with the published minimum in each rule name
+# (https://jlcpcb.com/capabilities/pcb-capabilities, checked 2026-12-03). Copy next to the board as <project>.kicad_dru.
+# Trust the DRC only after the rules match the manufacturer: without this file KiCad checks its own defaults
+# (a 0.175 mm annular ring passed, below the recommended 0.25 mm and the 0.18 mm minimum on some JLCPCB pages).
+
+(rule "JLCPCB: PTH annular ring 0.25 mm (recommended; published minimum 0.13 mm, 0.18 mm on some pages)"
+	(condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole'")
+	(constraint annular_width (min 0.25mm)))
+
+(rule "JLCPCB: via annular ring 0.075 mm (via diameter >= hole + 0.15 mm)"
+	(condition "A.Type == 'Via'")
+	(constraint annular_width (min 0.075mm)))
+
+(rule "JLCPCB: track width 0.15 mm (minimum 0.10 mm under solder mask)"
+	(condition "A.Type == 'Track'")
+	(constraint track_width (min 0.15mm)))
+
+(rule "JLCPCB: copper clearance 0.15 mm (minimum 0.10 mm)"
+	(constraint clearance (min 0.15mm)))
+
+# A clearance rule also sets the pour clearance when the zones are refilled; keep the zones' own clearance
+# (0.3 mm: the clearance set on the zones of this board)
+(rule "Copper pour clearance 0.3 mm (the zones of this board)"
+	(condition "A.Type == 'Zone' || B.Type == 'Zone'")
+	(constraint clearance (min 0.3mm)))
+
+(rule "JLCPCB: hole to hole 0.45 mm (pads; vias 0.2 mm)"
+	(constraint hole_to_hole (min 0.45mm)))
+
+(rule "JLCPCB: copper to board edge 0.3 mm (minimum 0.2 mm; outline tolerance +-0.2 mm)"
+	(constraint edge_clearance (min 0.3mm)))
+
+(rule "JLCPCB: silkscreen text 1.0 mm high, 0.15 mm stroke"
+	(layer "?.Silkscreen")
+	(constraint text_height (min 1.0mm))
+	(constraint text_thickness (min 0.15mm)))
+
+# silk_clearance with only a layer clause checks silkscreen against silkscreen, not against pads
+(rule "Silkscreen to silkscreen 0.15 mm (legibility)"
+	(layer "?.Silkscreen")
+	(constraint silk_clearance (min 0.15mm)))
+
+# JLCPCB removes silkscreen closer to a pad than its published minimum; its guide recommends 0.25 mm, but KiCad's
+# library footprints sit about 0.19 mm from their pads (0.185 mm with the lines widened to 0.15 mm)
+(rule "JLCPCB: pad to silkscreen 0.15 mm (published minimum; 0.25 mm recommended)"
+	(condition "A.Type == 'Pad' || B.Type == 'Pad'")
+	(constraint silk_clearance (min 0.15mm)))
+
+# Exception for a module with castellated edge pads (XIAO and the like) that must sit on the board edge:
+# give its footprint the component class CastellatedModule, then
+# (rule "Castellated module at the edge"
+# 	(condition "A.hasComponentClass('CastellatedModule')")
+# 	(constraint edge_clearance (min -0.05mm)))
