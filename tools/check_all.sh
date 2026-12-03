@@ -53,6 +53,8 @@ echo "== gaps between copper of different nets (0.2 mm or more)"
 TAILN=1 check net_gap tools/checks/net_gap.py $N.kicad_pcb 0.2
 echo "== servo power and the logic supply apart (/BAT - +3.3V: 0.5 mm or more, never side by side)"
 TAILN=2 check bat_v33 tools/checks/net_pair_gap.py $N.kicad_pcb /BAT +3.3V --min=0.5 --max-run=0
+echo "== servo power and the M5Stack +5V apart (/BAT - +5V: 0.5 mm or more, never side by side)"
+TAILN=2 check bat_v5 tools/checks/net_pair_gap.py $N.kicad_pcb /BAT +5V --min=0.5 --max-run=0
 
 echo "== JLCPCB order files and CPL check ($PROD/)"
 "$PY" tools/jlcpcb_export.py > "$OUT/export.txt" 2>&1 || { fail=1; echo "   -> NG ($OUT/export.txt)"; }
