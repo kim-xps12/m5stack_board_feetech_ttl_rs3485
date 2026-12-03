@@ -1,51 +1,71 @@
-# DYNAMIXEL TTL interface board for M5Stack
+# Feetech TTL interface board for M5Stack
 
 ## About
-M5StackからDYNAMIXEL TTL対応のシリアルサーボを操作するためのオリジナル基板です．KiCAD 7で設計しました．
 
-このブランチは v3.0 の Feetech 専用版です．DYNAMIXEL X 用の JST EH コネクタを外し，Feetech のシリアルバスサーボ（STS3215，HD-1910，HL-2915）用のコネクタを 2 個ずつ載せています．コネクタは機種ごとに 2 個を縦に重ねて 1 列にし，左から STS3215，HD-1910，HL-2915 の順に 3 列並べています．基板の外形は Unitree サーボ用基板と同じ 50 × 35 mm（角は半径 1 mm の丸み）で，M3 の取付穴は四隅（40 × 25 mm 間隔，各辺から 5 mm）にあります．銅箔（配線，ビア，GND のベタ）は，四隅で基板の端から 9 × 9 mm の矩形に切り欠き（内側の角は 2 mm の 45° 面取り），穴のまわりの直径 8 mm（M3 の平座金の外径）の円がこの中に収まるようにしています．部品とシルクも，この円の中には置いていません．v3.0 の基板ファイルは KiCad 9 形式です．以下の画像（Appearance，Schematics，Pin assign，Layout）は v2.0 のものです．
+M5Stack から Feetech のシリアルバスサーボ（STS3215，HD-1910，HL-2915）を動かすための基板です．KiCad 9 で設計しました．1 枚でどの機種にも対応できるよう，機種ごとのコネクタを 2 個ずつ載せています．**一度につなぐサーボは 1 種類だけです**（電源の電圧が機種で違うため）．
 
-## Appearance
+この基板は，DYNAMIXEL 用の基板 [m5stack_board_dynamixel_ttl_rs3485](https://github.com/kim-xps12/m5stack_board_dynamixel_ttl_rs3485) の v2.0 を元に作りました．版の番号は元の基板から続けて v3.0 としています．このリポジトリの最初のコミットが元の基板のファイルで，その後のコミットが Feetech 用に作り直した履歴です．
 
-![assembled board](docs/board_assembled.jpg)
+**状態**: 発注の前です．製造と，サーボをつないだ動作の確認はまだしていません．
 
-## Usage
+This is an interface board to drive Feetech serial bus servos (STS3215, HD-1910 and HL-2915) from an M5Stack, designed with KiCad 9. It carries two connectors for each servo type, so one board serves any of them. **Connect one servo type at a time** (their supply voltages differ).
 
-配線と動作の様子はこちら．
+The board was derived from version 2.0 of the DYNAMIXEL board [m5stack_board_dynamixel_ttl_rs3485](https://github.com/kim-xps12/m5stack_board_dynamixel_ttl_rs3485), and its version number continues from it (v3.0). The first commit of this repository holds the files of that board; the commits after it are the Feetech work.
 
-https://www.youtube.com/watch?v=RdcbOagrEI8
+**Status**: not yet ordered. Neither the manufactured board nor its operation with servos has been checked.
 
-## Schematics
+## Images
 
-![](./docs/schematics.png)
+3D の表示です（実物の写真ではありません）．/ 3D renders, not photographs.
 
-## Pin assign
+![3D view](docs/images/board_3d.png)
 
-![](./docs/pin_assign.png)
+| 表 / Front | 裏（裏から見た向き）/ Back (seen from the back) |
+| --- | --- |
+| ![front](docs/images/pattern_front.png) | ![back](docs/images/pattern_back.png) |
 
-## Layout
+![top view](docs/images/board_3d_top.png)
 
-unit: millimetre
+![schematic](docs/images/schematic.png)
 
-![](./docs/size.png)
+## Specifications
 
-## Connectors (v3.0)
+- 外形は 50 × 35 mm（角は半径 1 mm），2 層です．M3 の取付穴が四隅にあります（40 × 25 mm 間隔，各辺から 5 mm）．穴のまわりの直径 8 mm（M3 の平座金の外径）の円の中には，部品，銅箔，シルクを置いていません．
+- U1 MAX3485（3.3 V の RS-485 トランシーバ）で，M5Stack の UART とサーボの半二重の信号線をつなぎます．送信の切り替えは，M5Stack の TX の信号で Q1（2SA1162）が自動で行います．
+- U2 XC6206（+5V → +3.3V）が U1 などに電源を供給します．M5Stack の 5 V（J2）は U2 にだけ使い，サーボの電源とはつながっていません．
+- サーボの電源は J1 から入れます．C4（100 µF・35 V のアルミ電解）は，サーボの電流の急な変化で電圧が下がるのを抑えるコンデンサで，J1 のすぐ隣にあります．
 
-すべてのコネクタは BAT・GND・信号を共有しています．表面のシルクには各列の機種名を，裏面のシルクには部品番号（上段 J5，J7，J9，下段 J6，J8，J10）を印刷しています．**一度に接続するサーボは 1 種類だけにしてください．** 電圧の違うサーボを同時につなぐと，電圧の低いサーボが壊れます．
+- Outline 50 x 35 mm (corner radius 1 mm), 2 layers. M3 mounting holes in the corners (40 x 25 mm apart, 5 mm from each edge). Nothing (parts, copper, silkscreen) lies within the 8 mm circle of an M3 flat washer around each hole.
+- U1 MAX3485 (3.3 V RS-485 transceiver) joins the M5Stack UART and the half-duplex servo signal line. Q1 (2SA1162) switches it to transmit from the M5Stack's TX signal.
+- U2 XC6206 (+5V to +3.3V) supplies U1 and the parts around it. The M5Stack 5 V (J2) only feeds U2 and is not connected to the servo power.
+- Servo power goes into J1. C4 (100 uF, 35 V aluminium electrolytic), right next to J1, keeps the voltage from dropping when the servo current changes quickly.
 
-| Symbol | 対象サーボ | 電源電圧 | コネクタ | ピン 1 / 2 / 3 |
+## Connectors
+
+| Symbol | 対象 / Servo | 電源電圧 / Supply | コネクタ / Connector | ピン 1 / 2 / 3 |
 | --- | --- | --- | --- | --- |
-| J5, J6 | Feetech STS3215 など | 4–7.4 V | Molex Mini-SPOX (5264) 2.5 mm | GND / BAT / SIG |
-| J7, J8 | Feetech HD-1910 | 4–8.4 V | TE AMP CT 2.0 mm（Feetech 表記 AMP2.0） | SIG / BAT / GND |
-| J9, J10 | Feetech HL-2915 | 9–14 V | Molex PicoBlade 1.25 mm（Feetech 表記 PH1.25），上から差す縦型 | GND / BAT / SIG |
+| J5, J6 | Feetech STS3215 など / and similar | 4–7.4 V | Molex Mini-SPOX (5264) 2.5 mm | GND / V+ / SIG |
+| J7, J8 | Feetech HD-1910 | 4–8.4 V | TE AMP CT 2.0 mm（Feetech 表記 AMP2.0） | SIG / V+ / GND |
+| J9, J10 | Feetech HL-2915 | 9–14 V | Molex PicoBlade 1.25 mm（Feetech 表記 PH1.25），上から差す縦型 / vertical | GND / V+ / SIG |
+| J1 | サーボの電源 / servo power in | — | JST XH 2.5 mm（B2B-XH-A） | V+ / GND |
+| J2 | M5Stack（Grove） | 5 V | ZX-HY2.0-4PZZ | 1 GND，2 5V，3 TX，4 RX |
 
-- C4（100 µF・35 V のアルミ電解）は，BAT と GND の間のコンデンサです．サーボの電流の急な変化で BAT の電圧が下がるのを抑えます．耐圧 35 V は HL-2915 の上限 14 V の 2.5 倍で，電池をつないだ瞬間の電圧の跳ね上がりにも余裕があります．
-- BAT（J1）と M5Stack の 5 V（J2 の V）は，基板の上ではつながっていません．サーボの電源は J1 に，M5Stack の電源は M5Stack 側に，それぞれ別に入れてください．v2.0 にあった JP1（BAT を 5 V につなぐはんだジャンパ）は，電圧の高い BAT で短絡すると M5Stack と U2 が壊れるため，v3.0 で廃止しました．
-- J2（Grove）のピン番号は，実装する部品 ZX-HY2.0-4PZZ（C7429580）の番号に合わせて，右端から 1 = GND，2 = 5 V，3 = TX，4 = RX です．v2.0 とは番号の振り方が逆ですが，ピンの並び（左から Rx，Tx，V，G）とハウジングの向きは v2.0 と同じです．フットプリントは Unitree サーボ用基板（m5stack_board_unitree_brushless_digital_servo）と同じものです．
-- HL-2915 のコネクタ（PicoBlade）の定格は 1 ピンあたり 1 A です．HL-2915 の停動電流は 12 V で 1.5 A なので，複数台をつなぐときは電源を別に入れてください．
-- J7, J8 のピンの並びは，HD-1910 仕様書のヘッダの図と TE 292133 の図面を照らし合わせて決めました（四角いパッドの 1 番が SIG）．付属ケーブルは，両端のロックが逆の面を向いていること（1 番どうしがつながる形）を実物で確かめました．サーボをつないで電源を入れる確認は，まだしていません．
+- すべてのサーボのコネクタは，V+（J1 から入れる電源．回路図のネット名は BAT），GND，信号を共有しています．電圧の違うサーボを同時につなぐと，電圧の低いサーボが壊れます．
+- 表のシルクには，各列の機種名，J1 の「GND」「V+」，J2 のピンの名前（左から Rx，Tx，V，G）を印刷しています．裏のシルクには，部品番号とピンの表（「PIN 1/2/3 STS3215, HL-2915: GND/V+/SIG」「HD-1910: SIG/V+/GND」）を印刷しています．
+- J2 のピン番号は，実装する部品（ZX-HY2.0-4PZZ，LCSC C7429580）の番号に合わせています．元の基板（v2.0）とは番号の振り方が逆ですが，ピンの並びとハウジングの向きは同じです．
+- HL-2915 のコネクタ（PicoBlade）の定格は 1 ピンあたり 1 A です．HL-2915 の停動電流は 12 V で 1.5 A です．
+- J7, J8 のピンの並びは，HD-1910 の仕様書のヘッダの図と TE 292133 の図面を照らし合わせて決めました（四角いパッドの 1 番が SIG）．HD-1910 の付属ケーブルは，両端のロックが逆の面を向いていること（1 番どうしがつながる形）を実物で確かめました．
+- J9, J10 は純正の Molex 53047 です．HL-2915 の付属ケーブルとの嵌合は，実物ではまだ確かめていません．
 
-## BOM (v3.0, JLCPCB / LCSC)
+- All servo connectors share V+ (the supply from J1; the net is called BAT in the schematic), GND and the signal. Connecting servos of different voltages at the same time damages the lower-voltage ones.
+- The front silkscreen names the servo of each column, the J1 pins (GND, V+) and the J2 pins (Rx, Tx, V, G from the left). The back carries the reference designators and the pin tables.
+- J2 is numbered as its part (ZX-HY2.0-4PZZ, LCSC C7429580). The numbering is reversed from v2.0, but the pin order and the housing orientation are the same.
+- The PicoBlade connectors of HL-2915 are rated 1 A per pin; HL-2915 stalls at 1.5 A at 12 V.
+- The J7/J8 pin order follows the header drawing of the HD-1910 specification and the TE 292133 drawing (pin 1, the square pad, is SIG). The HD-1910 cable was checked to have its locks facing opposite ways, which joins pin 1 to pin 1.
+- J9/J10 are genuine Molex 53047; their fit with the HL-2915 cables has not been checked yet.
+
+## BOM (JLCPCB / LCSC)
+
 | Symbol | Model Number | LCSC Part # |
 | --- | --- | --- |
 | U1 | MAX3485EESA+T | C9943 |
@@ -60,9 +80,7 @@ unit: millimetre
 | C1 / C2, C3 | 0603: 0.1u / 1u | C14663 / C15849 |
 | C4 | KNSCHA RVE100UF35V67RV0072 (100u 35V aluminium electrolytic, D6.3 x L7.7) | C2836437 |
 
-v2.0 からの変更: U2 を AP7333-33SAG（LCSC で在庫切れ）から XC6206P332MR に，Q1 を SC-59 の 2SA1162GR から SOT-23 の 2SA1162 に替えました．抵抗とコンデンサのパッドは手はんだ用から標準寸法に替えました．
-
-## JLCPCB で製造する (v3.0)
+## JLCPCB で製造する / Ordering from JLCPCB
 
 `tools/jlcpcb_export.py` を KiCad 9 同梱の Python で実行すると，JLCPCB の部品実装（PCBA）に使うファイルが `production/v3.0-feetech/`（git 管理外）に出力されます．
 
@@ -70,32 +88,45 @@ v2.0 からの変更: U2 を AP7333-33SAG（LCSC で在庫切れ）から XC6206
 /Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 tools/jlcpcb_export.py
 ```
 
-- `gerber_v3.0-feetech.zip`: ガーバーとドリル
+- `gerber_v3.0-feetech.zip`: ガーバーとドリル / Gerber and drill files
 - `bom_jlcpcb.csv`: BOM
-- `cpl_jlcpcb.csv`: 部品の配置（JLCPCB のランドパターンに合わせて回転と原点を補正済み）
-- `cpl_check.txt`: CPL の照合結果
+- `cpl_jlcpcb.csv`: 部品の配置 / placement (corrected for the JLCPCB land patterns)
+- `cpl_check.txt`: CPL の照合結果 / result of the CPL check
 
-JLCPCB は，LCSC の部品ごとのランドパターン（EasyEDA のフットプリント）を基準に部品を載せます．U1（SOIC-8）は KiCad と 270°，SOT-23 と J1，J5〜J10 は 180° 基準が違い，コネクタは原点も違います（KiCad は 1 番ピン，JLCPCB はピン列の中央）．スクリプトはこの補正を入れて CPL を書き，`tools/jlc_land_patterns.pretty/` のランドパターンを CPL どおりに置いて，パッドの中心と外形枠の中心がどちらも 0.4 mm 以内に重なることを確かめます．外れた部品があると終了コード 1 で止まります．部品を替えたときは，ランドパターンを取り直し，補正を求め直してください（手順はスクリプトの先頭に書いてあります）．
+JLCPCB は，LCSC の部品ごとのランドパターン（EasyEDA のフットプリント）を基準に部品を載せます．U1（SOIC-8）は KiCad と 270°，SOT-23 と J1，J5〜J10 は 180° 基準が違い，コネクタは原点も違います．スクリプトはこの補正を入れて CPL を書き，`tools/jlc_land_patterns.pretty/` のランドパターンを CPL どおりに置いて，パッドの中心と外形枠の中心がどちらも 0.4 mm 以内に重なることを確かめます．外れた部品があると終了コード 1 で止まります．KiCad のプラグインや，基板ファイルをそのまま JLCPCB にアップロードする方法は，補正が入らないので使わないでください．発注時は，配置プレビューで U1 の 1 番ピン，C4 の極性（+ が J1 の側，シルクの「+」と外形の欠けた角の側），コネクタの向きを確かめてください．
 
-部品の本体は，JLCPCB の組立規約に合わせて基板の端から 2.5 mm 以上離しています（KiCad の部品外形で最も近いのは J1 の 3.0 mm．JLCPCB が使う LCSC の部品データの外形で測っても 2.9 mm 以上）．部品を動かすときはこの距離を保ってください．シルクの文字は高さ 1.0 mm・線幅 0.15 mm，線は幅 0.15 mm にそろえています（JLCPCB で判読できる最小）．銅箔の角は 45° で面取りしています（配線の曲がり，配線どうしの T 字，配線とパッド・ビア・ベタの合流，サーマルリリーフのスポークの付け根，四隅の切り欠き）．面取りは同じネットの銅箔の多角形として基板ファイルに入っているので，KiCad で配線を動かしたときは，その付近の多角形も直してください．表面実装部品の GND パッドはベタにつながず，もう一方の端子と同じ幅の配線でビアかベタへ出しています（リフローで部品が立つのを防ぐため）．線幅は役割で決めています：サーボの信号線は 0.6 mm，U1 まわりの信号と抵抗・トランジスタは 0.4 mm，U1・U2 の電源と GND と C1〜C3 は 0.5 mm（U1 の GND ピンだけは，ランドの形の都合で 0.3 mm），サーボの電源（BAT）は 1.3〜1.5 mm（J9・J10 のピン間はピンの幅に合わせて 0.8 mm）．異なるネットの銅箔どうしは 0.2 mm 以上離し，サーボの電源（BAT）とロジックの電源（+3.3V）は 0.6 mm 以上（裏面では 1.7 mm 以上）離して，並べて走らせていません．
+設計ルールは JLCPCB の公表値に合わせています（`m5stack_board_feetech_ttl_rs3485.kicad_dru`．挿入部品のランド幅 0.25 mm，線幅と間隔 0.15 mm，パッドやビアとシルク 0.15 mm など）．部品の本体は基板の端から 2.5 mm 以上離しています（最も近いのは C4 の 2.7 mm．LCSC の部品の外形で 2.59 mm）．シルクの文字は高さ 1.0 mm・線幅 0.15 mm です．銅箔の角は 45° で面取りし，表面実装部品の GND パッドはベタにつながず，自前の配線でビアかベタへ出しています（リフローで部品が立つのを防ぐため）．サーボの電源（V+）とロジックの電源（+3.3V）は表で 2.9 mm 以上，裏で 1.9 mm 以上，M5Stack の 5 V とは 0.9 mm 以上離し，並べて走らせていません．
 
-KiCad のプラグインや，基板ファイルをそのまま JLCPCB にアップロードする方法は使わないでください．補正が入らず，U1 や SOT-23 の部品，コネクタの向きが逆になります．発注時は，JLCPCB の配置プレビューで U1 の 1 番ピン，C4 の極性（+ が左の J1 側，シルクの「+」と外形の欠けた角の側），コネクタの向き（ハウジングの外形がシルクの外形に重なること）を確かめてください．
+To make the files for JLCPCB assembly, run `tools/jlcpcb_export.py` with the Python bundled with KiCad 9 (command above); they are written to `production/v3.0-feetech/`. The CPL is corrected for the JLCPCB land patterns and checked against them (pad and courtyard centres within 0.4 mm). Do not use KiCad plugins or a direct upload of the board file: they miss the corrections. When ordering, check the placement preview (U1 pin 1, the polarity of C4 with + on the J1 side, the connectors).
 
-To make the files for JLCPCB assembly (Gerber, BOM, CPL), run `tools/jlcpcb_export.py` with the Python bundled with KiCad 9 (command above). The files are written to `production/v3.0-feetech/`. The CPL is corrected for the JLCPCB land patterns and checked against them (pad and courtyard centres within 0.4 mm). Every component body is at least 2.5 mm from the board edge, as JLCPCB's assembly rules require (closest: J1, 3.0 mm with the KiCad outline; 2.9 mm or more with the outline of the LCSC land patterns). Silkscreen text is 1.0 mm high with a 0.15 mm stroke and silkscreen lines are 0.15 mm wide (JLCPCB's minimum for legible print). Copper corners are chamfered at 45 degrees (track bends, T-junctions, track-to-pad, -via and -pour joins, thermal-relief spoke roots, the corner notches); the chamfers are copper polygons in the board file, so fix them when you move tracks in KiCad. SMD GND pads are not joined to the pour; a track of the same width as on the other pad leads to a via or the pour (prevents tombstoning). Track widths by role: the servo signal 0.6 mm; logic signals around U1, resistors and Q1 0.4 mm; supply and GND of U1, U2 and C1-C3 0.5 mm (U1's GND pin 0.3 mm because of its land shape); servo power (BAT) 1.3-1.5 mm (0.8 mm between the J9/J10 pins). Copper of different nets is at least 0.2 mm apart; servo power (BAT) and the logic supply (+3.3V) are at least 0.6 mm apart (1.7 mm on the back) and do not run side by side. Nothing (parts, copper, silkscreen) lies within the 8 mm circle of an M3 flat washer around each mounting hole; the copper is cut back from each corner as a 9 x 9 mm rectangle with a 2 mm chamfer on its inner corner. Do not use KiCad plugins or a direct upload of the board file: they miss the corrections. Check the placement preview when ordering (U1 pin 1, the polarity of C4: + on the left, connectors).
+The design rules follow JLCPCB's published values (`m5stack_board_feetech_ttl_rs3485.kicad_dru`: 0.25 mm annular ring for through-hole pads, 0.15 mm tracks and clearance, 0.15 mm between pads or vias and silkscreen, and more). Every component body is at least 2.5 mm from the board edge (closest: C4, 2.7 mm; 2.59 mm with the LCSC outline). Silkscreen text is 1.0 mm high with a 0.15 mm stroke. Copper corners are chamfered at 45 degrees; SMD GND pads are not joined to the pour but lead to a via or the pour through their own track (prevents tombstoning). Servo power (V+) keeps 2.9 mm from the logic supply (+3.3V) on the front, 1.9 mm on the back, and 0.9 mm from the M5Stack 5 V, and never runs beside them.
 
-## NOTE
-v3.0 では，プロジェクトで使うフットプリント（`HY2.0-4P_1x04_P2.00mm_Vertical`，`TE_AMP-CT_292133-3_1x03_P2.00mm_Vertical`，Molex Mini-SPOX と PicoBlade）をプロジェクト内のライブラリ `Library.pretty` に入れています．追加の設定なしで開けます．
+## Checks
 
-コネクタの 3D モデル（STEP）は `Library.3dshapes` に入れています．Mini-SPOX（C45581067），AMP CT（C590678），PicoBlade（C122442）は LCSC/EasyEDA の配布モデルを easyeda2kicad で取得したもの，Grove（ZX-HY2.0-4PZZ）は同じ部品（C7429580）のモデルで，Unitree サーボ用基板と同じものです．
+`tools/check_all.sh` を変更のたびに実行し，最後の行が `== ALL OK` であることを確かめます．DRC（回路図との整合と設計ルールを含む）と ERC はどちらも警告まで 0 件，全部品の全ピンのネットとデータシートの照合（`tools/checks/pin_spec.py`），ベタと銅箔の形，ネットの間隔，CPL の照合，座金の円，部品と基板の端の距離を調べます．設計の決定とその理由は `docs/design.md` にあります．
 
-From v3.0, the project-specific footprints are included in the project library `Library.pretty`, and the connector 3D models in `Library.3dshapes`.
+Run `tools/check_all.sh` after every change; its last line must be `== ALL OK`. It runs the DRC (with schematic parity and the design rules) and the ERC, both with no warnings, checks every pin of every part against a table written from the datasheets (`tools/checks/pin_spec.py`), the pour and copper shapes, net clearances, the CPL, the washer circles and the distance of the parts from the board edge. The design decisions and their reasons are in `docs/design.md`.
 
-## Distribution
-本基板（完成品）はboothで頒布中です．よろしければご利用ください．
+## 3D models
 
-[https://b-sky-lab.booth.pm/items/5576375](https://b-sky-lab.booth.pm/items/5576375)
+コネクタの 3D モデル（STEP）は，LCSC（EasyEDA）が配布しているもので，再配布してよいかが分からないためリポジトリに含めていません．3D ビューアで表示するには，リポジトリのルートで次を実行してください．`Library.3dshapes/` に保存されます（easyeda2kicad 1.0.1 で確認）．
+
+The connector 3D models (STEP) come from LCSC (EasyEDA). Their redistribution terms are unknown, so they are not in this repository. To show them in the 3D viewer, run the following in the repository root; they are saved in `Library.3dshapes/` (checked with easyeda2kicad 1.0.1).
+
+```
+pip install easyeda2kicad
+easyeda2kicad --3d --lcsc_id C45581067 --output Library   # J5, J6 Mini-SPOX
+easyeda2kicad --3d --lcsc_id C590678 --output Library     # J7, J8 AMP CT
+easyeda2kicad --3d --lcsc_id C122442 --output Library     # J9, J10 PicoBlade
+easyeda2kicad --3d --lcsc_id C7429580 --output Library    # J2 Grove
+```
+
+プロジェクトで使うフットプリントと回路図記号は，プロジェクト内のライブラリ（`Library.pretty`，`Library.kicad_sym`）に入っています．追加の設定なしで開けます．
+
+The footprints and symbols used by the project are in the project libraries (`Library.pretty`, `Library.kicad_sym`); the project opens without extra settings.
 
 ## Disclaimer
-MITライセンスでの公開です．本設計および頒布した基板において生じた一切の損害等について作者は責任を負いません．予めご了承ください．
 
-This is released under the MIT license. The author is not responsible for any damage caused to this design or the distributed board. Please note.
+MIT ライセンスでの公開です．本設計において生じた一切の損害等について作者は責任を負いません．予めご了承ください．
+
+This is released under the MIT license. The author is not responsible for any damage caused by this design.
