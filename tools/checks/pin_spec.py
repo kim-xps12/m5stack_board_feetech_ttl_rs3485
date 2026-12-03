@@ -6,8 +6,12 @@ assignment or a net is changed on purpose, change this file from the datasheet f
 Sources:
 - Servo connectors (docs/design.md §1): STS3215 5264-3P 1 GND / 2 Vcc / 3 Signal; HD-1910-C001 AMP2.0-3P
   1 Signal / 2 Vcc / 3 GND; HL-2915-C001 PH1.25-3P 1 GND / 2 Vcc / 3 Signal (Feetech datasheets, 6-7).
-- J2: Megastar ZX-HY2.0-4PZZ numbered as the JLCPCB land pattern: 1 GND, 2 +5V, 3 host TX, 4 host RX; seen from
-  the front, left to right Rx Tx V G (pins 4 3 2 1), the order of board v2.0.
+- J2: Megastar ZX-HY2.0-4PZZ numbered as the JLCPCB land pattern: 1 GND, 2 +5V, 3 M5_TX (the M5Stack sends,
+  this board receives), 4 M5_RX (this board sends, the M5Stack receives); the pin order of board v2.0. The silk
+  names the pins from this board's side, as the M5Stack Unit docs do (Unit GPS: yellow UART_RX, white UART_TX).
+  The CoreS3 body prints PORT.C as R T V G from the left: its T (TX, G17) is next to 5V and meets pin 3 here.
+  This board's silk, seen from the front, left to right: Tx Rx V G (pins 4 3 2 1). Board v2.0 printed them from
+  the M5Stack side.
 - U1 MAX3485EESA+T (C9943), SO-8: 1 RO, 2 /RE, 3 DE, 4 DI, 5 GND, 6 A, 7 B, 8 VCC (Maxim MAX3483E-MAX3491E datasheet p.6, Pin Description).
 - U2 XC6206P332MR-G (C5446), SOT-23: 1 VSS, 2 VOUT, 3 VIN (Torex XC6206 datasheet p.2/17, PIN ASSIGNMENT).
 - Q1 2SA1162 (C181059, JSCJ), SOT-23: 1 base, 2 emitter, 3 collector (JSCJ datasheet rev. C 2014-10, p.1).
@@ -23,19 +27,19 @@ SPEC = {
     # connectors
     'J1': ('C158012', {'1': ('/BAT', 'Pin_1'), '2': ('GND', 'Pin_2')}),                    # JST XH 2P, servo power in
     'J2': ('C7429580', {'1': ('GND', 'Pin_1'), '2': ('+5V', 'Pin_2'),
-                        '3': ('/STS_TX', 'Pin_3'), '4': ('/STS_RX', 'Pin_4')}),           # M5Stack (Grove)
+                        '3': ('/M5_TX', 'Pin_3'), '4': ('/M5_RX', 'Pin_4')}),           # M5Stack (Grove)
     'J5': ('C45581067', GVS), 'J6': ('C45581067', GVS),                                   # STS3215: Mini-SPOX
     'J7': ('C590678', SVG), 'J8': ('C590678', SVG),                                       # HD-1910: AMP CT
     'J9': ('C122442', GVS), 'J10': ('C122442', GVS),                                      # HL-2915: PicoBlade
     # ICs
-    'U1': ('C9943', {'1': ('/STS_RX', 'RO'), '2': ('Net-(Q1-C)', '~{RE}'), '3': ('Net-(Q1-C)', 'DE'),
-                     '4': ('/STS_TX', 'DI'), '5': ('GND', 'GND'), '6': ('/signal', 'A'),
+    'U1': ('C9943', {'1': ('/M5_RX', 'RO'), '2': ('Net-(Q1-C)', '~{RE}'), '3': ('Net-(Q1-C)', 'DE'),
+                     '4': ('/M5_TX', 'DI'), '5': ('GND', 'GND'), '6': ('/signal', 'A'),
                      '7': ('Net-(U1-B)', 'B'), '8': ('+3.3V', 'VCC')}),
     'U2': ('C5446', {'1': ('GND', 'GND'), '2': ('+3.3V', 'VO'), '3': ('+5V', 'VI')}),
     # transmit enable: host TX low turns Q1 on, which drives DE and /RE high
     'Q1': ('C181059', {'1': ('Net-(Q1-B)', 'B'), '2': ('+3.3V', 'E'), '3': ('Net-(Q1-C)', 'C')}),
     # passives
-    'R1': ('C23234', {'1': ('/STS_TX', ''), '2': ('Net-(Q1-B)', '')}),      # 7.5k, Q1 base
+    'R1': ('C23234', {'1': ('/M5_TX', ''), '2': ('Net-(Q1-B)', '')}),      # 7.5k, Q1 base
     'R2': ('C4184', {'1': ('GND', ''), '2': ('Net-(Q1-C)', '')}),           # 20k, DE and /RE pull-down
     'R3': ('C4190', {'1': ('Net-(U1-B)', ''), '2': ('+3.3V', '')}),         # 2.2k + 2.2k: B at 1.65 V
     'R4': ('C4190', {'1': ('GND', ''), '2': ('Net-(U1-B)', '')}),
@@ -48,7 +52,7 @@ SPEC = {
 SWAPPABLE = {'R1', 'R2', 'R3', 'R4', 'R5', 'C1', 'C2', 'C3'}   # not C4 (polarised)
 
 # front silkscreen: (text, ref, pin or one pin per word in reading order)
-LABELS = [('Rx', 'J2', '4'), ('Tx', 'J2', '3'), ('V', 'J2', '2'), ('G', 'J2', '1'),   # each under its pin
+LABELS = [('Tx', 'J2', '4'), ('Rx', 'J2', '3'), ('V', 'J2', '2'), ('G', 'J2', '1'),   # each under its pin
           ('V+', 'J1', '1'), ('GND', 'J1', '2'),   # servo power in
           ('STS3215', 'J5', '2'), ('HD-1910', 'J8', '2'), ('HL-2915', 'J9', '2')]   # model names in their column
 LABEL_RANGE = 4.5
