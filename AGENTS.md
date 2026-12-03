@@ -1,6 +1,6 @@
 # AGENTS.md
 
-M5Stack から Feetech のシリアルバスサーボ（STS3215，HD-1910，HL-2915）を動かす基板 v3.0（Feetech 専用版，50 × 35 mm，2 層）の KiCad 9 プロジェクトです（ブランチ `feature/board_v3_feetech`）．JLCPCB の部品実装（PCBA）にそのまま発注できる状態を保ちます．
+M5Stack から Feetech のシリアルバスサーボ（STS3215，HD-1910，HL-2915）を動かす基板 v3.0（Feetech 専用版，50 × 35 mm，2 層）の KiCad 9 プロジェクトです．DYNAMIXEL 用の基板 `m5stack_board_dynamixel_ttl_rs3485` の v2.0 から作り，2026-12-04 にこのリポジトリへ移しました（最初のコミットが元の基板のファイル）．JLCPCB の部品実装（PCBA）にそのまま発注できる状態を保ちます．
 
 ## 参照先
 
@@ -61,7 +61,7 @@ tools/check_all.sh   # 変更のたびに実行し，最後が "== ALL OK" で�
 
 ## Git
 
-- remote は GitHub の `kim-xps12/m5stack_board_dynamixel_ttl_rs3485`（Public）．push はユーザに頼まれたときだけ行う．
-- 作業はブランチで行い，PR で `master` に入れる（v3.0 は `feature/board_v3_feetech`）．PR のマージはユーザがブラウザで行う．
+- remote は GitHub の `kim-xps12/m5stack_board_feetech_ttl_rs3485`（Public）．push はユーザに頼まれたときだけ行う．
+- 作業はブランチで行い，PR で `main` に入れる．PR のマージはユーザがブラウザで行う．
 - コミットはユーザに頼まれたときだけ作る．1 コミット = 1 つの論理的な変更．
 - コミットメッセージは英語で書く．件名は命令形，本文に理由を書く．PR の説明文は，見出しも含めて日本語で書く．

@@ -1,11 +1,11 @@
 # 基板 v3.0（Feetech 専用版）の設計の記録
 
-決めたことと理由，利用者の指摘と対応，未決事項．2026-12-01〜03 の作業から書き起こした．一般的な決まりとその出典は作者の harness（skill `pcb-layout`，`pcb-circuit-design`）にある．
+決めたことと理由，利用者の指摘と対応，未決事項．2026-12-01〜03 の作業から書き起こした．2026-12-04 まで，DYNAMIXEL 用の基板のリポジトリ `m5stack_board_dynamixel_ttl_rs3485` のブランチ `feature/board_v3_feetech` で作り，その日にこのリポジトリ `m5stack_board_feetech_ttl_rs3485` へ移した（履歴は元の基板 v2.0 の時点から．EasyEDA の 3D モデルは除いた）．移したときに KiCad のファイルの名前をこのリポジトリの名前に変え，README を書き直した．一般的な決まりとその出典は作者の harness（skill `pcb-layout`，`pcb-circuit-design`）にある．
 
 ## 1. 仕様
 
 - M5Stack から Feetech のシリアルバスサーボを動かす．1 枚でどの機種にも対応し，**一度につなぐのは 1 種類だけ**（電圧の違うサーボを同時につなぐと，電圧の低いサーボが壊れる）．BAT は全コネクタ共通．
-- DYNAMIXEL 用の JST EH を載せた版は不要と判断され，廃止した（2026-12-02．ブランチ `feature/board_v3` は削除）．
+- DYNAMIXEL 用の JST EH を載せた版は不要と判断され，廃止した（2026-12-02．元のリポジトリのブランチ `feature/board_v3` は削除）．
 
 | 記号 | 対象 | 電源電圧 | コネクタ | ピン 1 / 2 / 3 |
 | --- | --- | --- | --- | --- |
@@ -69,11 +69,11 @@
 
 - KiCad 7 の形式（version 20230121）のまま．C4 は `work/kicad/add_c4.py` で `Device:C_Polarized` を埋め込んで足した．
 - 文字の重なり（2026-12-04，`work/kicad/fix_sch_text.py`）：J5〜J10 の値の文字が右隣の列の「signal」ラベルにかかっていた（J5 と J6，J9 と J10）ので，6 個とも記号の下へ．C4 の注記が J2 に重なっていたので，C4 の下の空いている帯へ．つながりは変えていない（`regdiff.py` で差分 0）．
-- ERC は 0 件（2026-12-04，`work/kicad/fix_erc.py`．兄弟の基板 `m5stack_board_feetech_sts_rs3485` と同じ直し方）．回路のつながりは変えていない（`regdiff.py` で回路図のピンとネット，基板の差分 0．回路図の画像の差は J1 の BAT ラベルだけ）．
+- ERC は 0 件（2026-12-04，`work/kicad/fix_erc.py`．Feetech STS 専用の基板のリポジトリ `m5stack_board_feetech_sts_rs3485` と同じ直し方）．回路のつながりは変えていない（`regdiff.py` で回路図のピンとネット，基板の差分 0．回路図の画像の差は J1 の BAT ラベルだけ）．
   - 接続グリッドから外れた配線 1 件：J1 の BAT ラベルと線の端が y 92.075（格子 1.27 mm から 0.635 mm ずれ）．y 91.44 に動かした．
   - 電源の記号（GND，+5V，+3.3V）とライブラリの違い 15 件：埋め込んだ写しを KiCad 9 のライブラリの定義に替えた（ピンの位置は同じ）．
   - U2 XC6206PxxxMR とライブラリの違い 1 件：KiCad 9 では APE8865N-12-HF-3 から派生した記号で，ピン（3 VI，2 VO，1 GND）の番号と位置は同じ．KiCad 9 の定義を平たくして埋め込んだ．
-  - U1 MAX3485 とライブラリの違い 1 件，Q1 の `bsl_symbols`（作者の個人ライブラリ）が見つからない 1 件：KiCad 9 の MAX3485 は 5 本のピンの位置が違う（兄弟の基板で確認）．両方を描いたまま，プロジェクトの `Library.kicad_sym` に移した（`Library:MAX3485`，`Library:2SA1162`．`kicad-cli sym upgrade` で KiCad 9 の形式）．
+  - U1 MAX3485 とライブラリの違い 1 件，Q1 の `bsl_symbols`（作者の個人ライブラリ）が見つからない 1 件：KiCad 9 の MAX3485 は 5 本のピンの位置が違う（`m5stack_board_feetech_sts_rs3485` で確認）．両方を描いたまま，プロジェクトの `Library.kicad_sym` に移した（`Library:MAX3485`，`Library:2SA1162`．`kicad-cli sym upgrade` で KiCad 9 の形式）．
   - JP1（廃止）の記号 `Jumper:Jumper_2_Open` の写しが，使われないまま残っていたので消した．
 - **ピンの照合**（2026-12-04）：`tools/checks/pin_spec.py` に，全 20 部品・56 ピンのネットと記号のピン名，LCSC 番号，表のシルクのラベル 9 個（J2 の「Rx」「Tx」「V」「G」，J1 の「V+」「GND」，機種名 3 つ），裏のピンの表 2 つを，データシートと §1〜2 から書いた．出典は U1 が Maxim の MAX3483E〜MAX3491E のデータシート 6 ページ（Pin Description），U2 が Torex の XC6206 のデータシート 2/17 ページ（PIN ASSIGNMENT），Q1（C181059，JSCJ）が JSCJ の 2SA1162 のデータシート（Rev. C，2014-10）1 ページ（1 BASE，2 EMITTER，3 COLLECTOR）．`tools/checks/pincheck.py`（作者の harness の skill `pcb-circuit-design` の写し）が回路図と基板の両方で照合する．わざと壊した写し 7 種類（Q1 の B と E の入れ替え，J7 の 1 番と 3 番のネットの入れ替え，「Rx Tx V G」を 2 mm ずらす，機種名の入れ替え，裏のピンの表の書き換え 2 通り，R5 の LCSC 番号）で，すべて不合格になることを確かめた．
 
@@ -99,7 +99,7 @@
 | C4 を J1 に寄せられないか，裏面の図も | 寄せた案を試作して比べ，BAT と +3.3V の間隔の点から今の位置を残した |
 | 裏で +3.3V が BAT と 0.25 mm で並んでいる | +3.3V を下げて離した |
 | 信号線は場所が余っているので太く（表も） | サーボの信号線 0.6 mm，U1 まわり 0.4 mm |
-| 議論と指摘を harness に反映 | 兄弟の基板のリポジトリと同じ形（`AGENTS.md`，`docs/design.md`，`tools/check_all.sh`）にした．このとき移した `viacheck` で，上の 2 つの変更によるビアの出っ張り 2 か所が見つかり，+3.3V を y = 120.0，BAT 幹線を y = 116.9 に動かして直した |
+| 議論と指摘を harness に反映 | `m5stack_board_feetech_sts_rs3485` と `m5stack_board_unitree_brushless_digital_servo` と同じ形（`AGENTS.md`，`docs/design.md`，`tools/check_all.sh`）にした．このとき移した `viacheck` で，上の 2 つの変更によるビアの出っ張り 2 か所が見つかり，+3.3V を y = 120.0，BAT 幹線を y = 116.9 に動かして直した |
 | 未決だった pincheck と ERC を解消（2026-12-04） | 仕様表 `tools/checks/pin_spec.py` と照合の検査を作り，ERC の警告 20 件を 0 にした（§6）．`check_all.sh` は ERC を警告まで 0 件で合格にした |
 | JLCPCB の設計ルールを入れて DRC の件数を直す（2026-12-04） | §4．ルールを入れ，J9/J10 のランド幅，パッドとシルク，シルクどうしの間隔の 20 件を直した．雛形のシルクの規則の誤りも直した |
 | 電解コンデンサ（C4）をもっと上に移動できないか（2026-12-04） | まっすぐ上は +3.3V の線との間隔と H2 の座金の円で止まる．+3.3V の線を 0.5 mm 左へずらして 1.0 mm 上げる案 A と，0.5 mm 左へ寄せて 1.6 mm 上げる案 B を試作し，検査に通した．利用者が A を選んだ（§3） |
