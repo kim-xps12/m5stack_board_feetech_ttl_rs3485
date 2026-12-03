@@ -66,12 +66,13 @@
   - U2 XC6206PxxxMR とライブラリの違い 1 件：KiCad 9 では APE8865N-12-HF-3 から派生した記号で，ピン（3 VI，2 VO，1 GND）の番号と位置は同じ．KiCad 9 の定義を平たくして埋め込んだ．
   - U1 MAX3485 とライブラリの違い 1 件，Q1 の `bsl_symbols`（作者の個人ライブラリ）が見つからない 1 件：KiCad 9 の MAX3485 は 5 本のピンの位置が違う（兄弟の基板で確認）．両方を描いたまま，プロジェクトの `Library.kicad_sym` に移した（`Library:MAX3485`，`Library:2SA1162`．`kicad-cli sym upgrade` で KiCad 9 の形式）．
   - JP1（廃止）の記号 `Jumper:Jumper_2_Open` の写しが，使われないまま残っていたので消した．
+- **ピンの照合**（2026-12-04）：`tools/checks/pin_spec.py` に，全 20 部品・56 ピンのネットと記号のピン名，LCSC 番号，表のシルクのラベル 5 個（「Rx Tx V G」は単語ごと，「BAT」，機種名 3 つ），裏のピンの表 2 つを，データシートと §1〜2 から書いた．出典は U1 が Maxim の MAX3483E〜MAX3491E のデータシート 6 ページ（Pin Description），U2 が Torex の XC6206 のデータシート 2/17 ページ（PIN ASSIGNMENT），Q1（C181059，JSCJ）が JSCJ の 2SA1162 のデータシート（Rev. C，2014-10）1 ページ（1 BASE，2 EMITTER，3 COLLECTOR）．`tools/checks/pincheck.py`（作者の harness の skill `pcb-circuit-design` の写し）が回路図と基板の両方で照合する．わざと壊した写し 7 種類（Q1 の B と E の入れ替え，J7 の 1 番と 3 番のネットの入れ替え，「Rx Tx V G」を 2 mm ずらす，機種名の入れ替え，裏のピンの表の書き換え 2 通り，R5 の LCSC 番号）で，すべて不合格になることを確かめた．
 
 ## 7. 図
 
 - パターン図は `kicad-cli pcb export svg`（裏は `--mirror`）を暗い背景で PNG にしたもの．3D は `kicad-cli pcb render --quality basic`（高画質では影の模様が乗る）．この Mac の 3D 表示の設定は表面実装の部品を隠すので，設定の写しを `KICAD_CONFIG_HOME` で渡す．
 
-## 8. 利用者の指摘と対応（2026-12-02〜03）
+## 8. 利用者の指摘と対応（2026-12-02〜04）
 
 | 指摘・指示 | 対応 |
 | --- | --- |
@@ -90,12 +91,12 @@
 | 裏で +3.3V が BAT と 0.25 mm で並んでいる | +3.3V を下げて離した |
 | 信号線は場所が余っているので太く（表も） | サーボの信号線 0.6 mm，U1 まわり 0.4 mm |
 | 議論と指摘を harness に反映 | 兄弟の基板のリポジトリと同じ形（`AGENTS.md`，`docs/design.md`，`tools/check_all.sh`）にした．このとき移した `viacheck` で，上の 2 つの変更によるビアの出っ張り 2 か所が見つかり，+3.3V を y = 120.0，BAT 幹線を y = 116.9 に動かして直した |
+| 未決だった pincheck と ERC を解消（2026-12-04） | 仕様表 `tools/checks/pin_spec.py` と照合の検査を作り，ERC の警告 20 件を 0 にした（§6）．`check_all.sh` は ERC を警告まで 0 件で合格にした |
 
 ## 9. 未決事項
 
 - 付属ケーブルと純正 Molex 53047（J9/J10）の嵌合は実物で未確認．
 - サーボをつないで電源を入れる確認は，どの機種もまだ．
-- 全部品の全ピンのネットを，データシートの仕様表と照合する検査（兄弟の基板の `pincheck.py`）はまだ作っていない．
 - README の画像（Appearance，Schematics，Pin assign，Layout）は v2.0 のまま．
 - JLCPCB の設計ルール（`.kicad_dru`）を入れていない（兄弟の基板は入れている）．harness の `jlcpcb.kicad_dru` をゾーンの逃げ 0.3 mm にして写しで DRC を回すと（2026-12-03），12 件出る．
   - J9，J10（PicoBlade，KiCad 標準のフットプリント）の挿入部品のランド幅が 0.15 mm（パッドの幅 0.8 mm，穴 0.5 mm）．JLCPCB の推奨は 0.25 mm，公表の最小は 0.13 mm（0.18 mm とするページもある）．LCSC のランドパターンは φ1.0 mm，穴 0.6 mm で 0.20 mm．パッドを 1.0 mm 幅にすると 0.25 mm（ピンの間の隙間は 0.25 mm）．6 件．

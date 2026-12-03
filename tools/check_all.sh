@@ -12,6 +12,7 @@ KC=${KICAD_CLI:-/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli}
 PY=${KICAD_PYTHON:-/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3}
 OUT=production/checks
 PROD=production/v3.0-feetech
+export KICAD_CLI=$KC   # also for pincheck.py
 mkdir -p "$OUT"
 fail=0
 quiet() { grep -v "wxApp\|memory leak\|assert\|Debug\|Fontconfig"; }
@@ -35,6 +36,8 @@ v = [x for s in json.load(open(sys.argv[1]))['sheets'] for x in s['violations']]
 print('errors %d, warnings %d' % (sum(x['severity'] == 'error' for x in v), sum(x['severity'] == 'warning' for x in v)))
 sys.exit(1 if v else 0)
 EOF
+echo "== every pin of every part against the datasheet table (tools/checks/pin_spec.py), LCSC, connector labels"
+TAILN=1 check pincheck tools/checks/pincheck.py $N.kicad_pcb $N.kicad_sch --spec=tools/checks/pin_spec.py
 
 echo "== zone fills saved = fresh refill"
 check fillcheck tools/checks/fillcheck.py $N.kicad_pcb
