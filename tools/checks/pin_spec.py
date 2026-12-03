@@ -1,4 +1,4 @@
-"""Pin specification of the board v3.0 (Feetech) for pincheck.py.
+"""Pin specification of the board v1.0 for pincheck.py.
 
 Written from the datasheets and docs/design.md §1-2 (2026-12-04), not from the schematic. When a part, a pin
 assignment or a net is changed on purpose, change this file from the datasheet first, then the schematic.

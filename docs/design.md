@@ -1,6 +1,6 @@
-# 基板 v3.0（Feetech 専用版）の設計の記録
+# 基板 v1.0 の設計の記録
 
-決めたことと理由，利用者の指摘と対応，未決事項．2026-12-01〜03 の作業から書き起こした．2026-12-04 まで，DYNAMIXEL 用の基板のリポジトリ `m5stack_board_dynamixel_ttl_rs3485` のブランチ `feature/board_v3_feetech` で作り，その日にこのリポジトリ `m5stack_board_feetech_ttl_rs3485` へ移した（履歴は元の基板 v2.0 の時点から．EasyEDA の 3D モデルは除いた）．移したときに KiCad のファイルの名前をこのリポジトリの名前に変え，README を書き直した．一般的な決まりとその出典は作者の harness（skill `pcb-layout`，`pcb-circuit-design`）にある．
+決めたことと理由，利用者の指摘と対応，未決事項．2026-12-01〜03 の作業から書き起こした．2026-12-04 まで，DYNAMIXEL 用の基板のリポジトリ `m5stack_board_dynamixel_ttl_rs3485` のブランチ `feature/board_v3_feetech` で作り，その日にこのリポジトリ `m5stack_board_feetech_ttl_rs3485` へ移した（履歴は元の基板 v2.0 の時点から．EasyEDA の 3D モデルは除いた）．移したときに KiCad のファイルの名前をこのリポジトリの名前に変え，README を書き直した．同じ日に，版を v3.0 から v1.0 に付け直した（利用者の選択．裏のシルク，回路図の注記，発注ファイルのフォルダ `production/v1.0/`．この記録の §8 までとコミットのメッセージの「v3.0」は，付け直す前の呼び方）．一般的な決まりとその出典は作者の harness（skill `pcb-layout`，`pcb-circuit-design`）にある．
 
 ## 1. 仕様
 

@@ -1,6 +1,6 @@
 # AGENTS.md
 
-M5Stack から Feetech のシリアルバスサーボ（STS3215，HD-1910，HL-2915）を動かす基板 v3.0（Feetech 専用版，50 × 35 mm，2 層）の KiCad 9 プロジェクトです．DYNAMIXEL 用の基板 `m5stack_board_dynamixel_ttl_rs3485` の v2.0 から作り，2026-12-04 にこのリポジトリへ移しました（最初のコミットが元の基板のファイル）．JLCPCB の部品実装（PCBA）にそのまま発注できる状態を保ちます．
+M5Stack から Feetech のシリアルバスサーボ（STS3215，HD-1910，HL-2915）を動かす基板 v1.0（50 × 35 mm，2 層）の KiCad 9 プロジェクトです．DYNAMIXEL 用の基板 `m5stack_board_dynamixel_ttl_rs3485` の v2.0 から作り，2026-12-04 にこのリポジトリへ移しました（最初のコミットが元の基板のファイル）．版は同じ日に v3.0 から v1.0 に付け直しました（それより前のコミットのメッセージと記録では v3.0）．JLCPCB の部品実装（PCBA）にそのまま発注できる状態を保ちます．
 
 ## 参照先
 
@@ -31,7 +31,7 @@ tools/check_all.sh   # 変更のたびに実行し，最後が "== ALL OK" で�
 
 ## 編集のルール
 
-- **正本**: リポジトリ直下の KiCad ファイルが正本．v3.0 の基板は `work/kicad/build_pcb_feetech.py` で作った．
+- **正本**: リポジトリ直下の KiCad ファイルが正本．基板は `work/kicad/build_pcb_feetech.py` で作った．
   - スクリプトで直すときは，スクリプトを直して作り直し，`check_all.sh` を通す．作り直すと部品の UUID が変わる．
   - 基板を KiCad で直接直したら，以後スクリプトは再実行しない（直接の変更が消える）．どちらで直したかを `docs/design.md` に書く．
 - **書き換える前**: `~*.lck` があれば，ユーザが KiCad で開いている．ファイルを書き換える前にユーザに伝える．
@@ -40,7 +40,7 @@ tools/check_all.sh   # 変更のたびに実行し，最後が "== ALL OK" で�
 - **部品を足すとき**: `LCSC` フィールドに品番を入れる．JLCPCB のランドパターンを `tools/jlc_land_patterns.pretty/<LCSC>.kicad_mod` に取り（3D モデルの行は丸ごと消す），`tools/jlcpcb_export.py` の `CORRECTION` を求め直す（作者の harness の `pcb-layout/scripts/jlc_fit.py` で当てはめる）．極性のある部品は，KiCad と LCSC の 1 番ピンが同じ側かを確かめる．`tools/checks/pin_spec.py` に，データシートのピン配置を出典付きで書く．
 - **部品，ピン配置，ネットを意図して変えたら**: 先に `tools/checks/pin_spec.py` をデータシートから直す．回路図から写さない（写すと誤りも写る）．
 - **DRC と ERC**: 警告も含めて 0 件を保つ．
-- **JLCPCB に出すファイル**: `tools/jlcpcb_export.py` の出力（`production/v3.0-feetech/`）だけを使う．KiCad のプラグインや基板ファイルの直接アップロードは，補正がないので使わない．発注時は配置プレビューで，U1 の 1 番ピン，C4 の極性（+ が左の J1 側），コネクタの向きを確かめる．
+- **JLCPCB に出すファイル**: `tools/jlcpcb_export.py` の出力（`production/v1.0/`）だけを使う．KiCad のプラグインや基板ファイルの直接アップロードは，補正がないので使わない．発注時は配置プレビューで，U1 の 1 番ピン，C4 の極性（+ が左の J1 側），コネクタの向きを確かめる．
 - **`check_all.sh` では見つけられない制約**: 守るか，変えるならユーザに確認する．
   - 外形 50 × 35 mm（角 R1），M3 の穴 4 か所（40 × 25 mm），四隅の銅箔の切り欠き（端から 9 × 9 mm，内側の角と端の角を 45° で面取り）．
   - コネクタの並び（機種ごとに 2 個を縦に重ね，左から STS3215，HD-1910，HL-2915），全部上から差す縦型．J1（JST XH），J2（Grove．LCSC のピン番号），J5〜J10 のピン番号．

@@ -2583,7 +2583,7 @@
       )
     )
   )
-  (text "Feetech serial bus servo ports (v3.0 Feetech-only variant: no DYNAMIXEL EH ports). Connect ONE servo type at a time: all ports share BAT." (at 35.56 72.39 0)
+  (text "Feetech serial bus servo ports (board v1.0). Connect ONE servo type at a time: all ports share BAT." (at 35.56 72.39 0)
     (effects (font (size 1.524 1.524)) (justify left bottom))
     (uuid 256f8ddb-553e-4765-b3d0-3c182d399f85)
   )

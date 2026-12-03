@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Write the JLCPCB PCBA order files of the v3.0 Feetech board (Gerber zip, BOM, CPL) and check the CPL.
+"""Write the JLCPCB PCBA order files of the board v1.0 (Gerber zip, BOM, CPL) and check the CPL.
 
 Run with the Python bundled with KiCad 9 (it provides pcbnew), from the repository root:
 
     /Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 \
         tools/jlcpcb_export.py
 
-The files go to production/v3.0-feetech/ (not in git); the folder is written anew each time.
+The files go to production/v1.0/ (not in git); the folder is written anew each time.
 Parts are matched by the "LCSC" field of each footprint.
 
 CPL: JLCPCB places each part with its own land pattern (the EasyEDA footprint of the LCSC part). For some
@@ -38,7 +38,7 @@ import pcbnew
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BOARD = os.path.join(ROOT, 'm5stack_board_feetech_ttl_rs3485.kicad_pcb')
-VERSION = 'v3.0-feetech'
+VERSION = 'v1.0'
 OUT = os.path.join(ROOT, 'production', VERSION)
 LAND = os.path.join(ROOT, 'tools', 'jlc_land_patterns.pretty')
 KICAD_CLI = os.environ.get('KICAD_CLI', '/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli')
