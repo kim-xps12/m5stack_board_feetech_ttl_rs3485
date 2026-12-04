@@ -4,7 +4,7 @@
 
 M5Stack から Feetech のシリアルバスサーボ（STS3215，HD-1910，HL-2915）を動かすための基板です．KiCad 9 で設計しました．1 枚でどの機種にも対応できるよう，機種ごとのコネクタを 2 個ずつ載せています．**一度につなぐサーボは 1 種類だけです**（電源の電圧が機種で違うため）．
 
-M5Stackシリーズと接続するGrove端子はPORT.Cのピン配置に準拠し，Rx/Txの表記はPORT.Cを搭載するエンドデバイス側（e.g. [UnitGPS](https://docs.m5stack.com/ja/unit/Unit_GPS)など）側に揃えています．
+M5Stackシリーズと接続するGrove端子はPORT.Cのピン配置に準拠し，Rx/Txの表記はPORT.Cを搭載するエンドデバイス（e.g. [UnitGPS](https://docs.m5stack.com/ja/unit/Unit_GPS)など）側に揃えています．
 
 この基板を利用する際のサンプルコードは[kim-xps12/m5stack_uart_feetech](https://github.com/kim-xps12/m5stack_uart_feetech)にあります．
 
