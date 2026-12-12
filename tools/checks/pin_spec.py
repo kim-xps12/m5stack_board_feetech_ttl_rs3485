@@ -28,6 +28,12 @@ SVG = {'1': ('/signal', 'Pin_1'), '2': ('/BAT', 'Pin_2'), '3': ('GND', 'Pin_3')}
 
 # ref: (LCSC, {pin: (net, schematic pin function or '' when the symbol does not name it)})
 SPEC = {
+    # KENTO 0805 Green A.0 (2018-12-06), pp. 2-3, C2297: 1 anode, 2 cathode (green mark).
+    # UNI-ROYAL 0603WAF4701T5E / 0603WAF2201T5E, non-polarised, 1%, 100 mW.
+    'R6': ('C23162', {'1': ('/BAT', ''), '2': ('Net-(D1-A)', '')}),
+    'R7': ('C4190', {'1': ('+5V', ''), '2': ('Net-(D2-A)', '')}),
+    'D1': ('C2297', {'1': ('Net-(D1-A)', 'A'), '2': ('GND', 'K')}),
+    'D2': ('C2297', {'1': ('Net-(D2-A)', 'A'), '2': ('GND', 'K')}),
     # connectors
     'J1': ('C158012', {'1': ('/BAT', 'Pin_1'), '2': ('GND', 'Pin_2')}),                    # JST XH 2P, servo power in
     'J2': ('C7429580', {'1': ('GND', 'Pin_1'), '2': ('+5V', 'Pin_2'),
@@ -53,10 +59,12 @@ SPEC = {
     'C3': ('C15849', {'1': ('+3.3V', ''), '2': ('GND', '')}),               # 1u, U2 output
     'C4': ('C2836437', {'1': ('/BAT', ''), '2': ('GND', '')}),              # 100u 35V, pad 1 = +
 }
-SWAPPABLE = {'R1', 'R2', 'R3', 'R4', 'R5', 'C1', 'C2', 'C3'}   # not C4 (polarised)
+SWAPPABLE = {'R6', 'R7', 'R1', 'R2', 'R3', 'R4', 'R5', 'C1', 'C2', 'C3'}   # not C4 (polarised)
 
 # front silkscreen: (text, ref, pin or one pin per word in reading order)
-LABELS = [('Tx', 'J2', '4'), ('Rx', 'J2', '3'), ('V', 'J2', '2'), ('G', 'J2', '1'),   # each under its pin
+# Indicator text sits to the right, nearest the cathode of each LED.
+LABELS = [('V+', 'D1', '2'), ('5V', 'D2', '2'),
+          ('Tx', 'J2', '4'), ('Rx', 'J2', '3'), ('V', 'J2', '2'), ('G', 'J2', '1'),   # each under its pin
           ('V+', 'J1', '1'), ('GND', 'J1', '2'),   # servo power in
           # servo pins, one set per column under the lower connector (both connectors of a column face the same
           # way). Seen from the front every column is GND, V+, SIG from the left: J7/J8 are turned 180 deg, so
